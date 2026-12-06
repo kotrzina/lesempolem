@@ -1,12 +1,9 @@
 # Lesempolem.cz site
 
-Monorepo for [lesempolem.cz](https://lesempolem.cz) site. Running competition in Veselice (Czech Republic).
+Frontend of [lesempolem.cz](https://lesempolem.cz) — running competition in Veselice (Czech Republic).
 
-## Components
-
-1. frontend - [/frontent](/frontend) folder
-2. backend - [/backend](/backend)
-3. infrastructure [/terraform](/terraform) folder
+The app lives in [/frontend](/frontend). DNS is managed in `kozaktomas/infra`; the registration backend lives in
+its own repository.
 
 ## Maintainers
 
