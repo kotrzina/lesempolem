@@ -16,7 +16,7 @@
       "results": [
         {
           "place": 1,
-          "sn": 1,
+          "sn": "1",
           "name": "Daniel Orálek",
           "category": "(50-54)",
           "laps": [
@@ -60,7 +60,7 @@
         },
         {
           "place": 2,
-          "sn": 23,
+          "sn": "23",
           "name": "Ivan Urbánek",
           "category": "(35-39)",
           "laps": [
@@ -104,7 +104,7 @@
         },
         {
           "place": 3,
-          "sn": 3,
+          "sn": "3",
           "name": "Ondřej Pouč",
           "category": "(45-49)",
           "laps": [
@@ -148,7 +148,7 @@
         },
         {
           "place": 4,
-          "sn": 24,
+          "sn": "24",
           "name": "Jan Šunka",
           "category": "(40-44)",
           "laps": [
@@ -192,7 +192,7 @@
         },
         {
           "place": 5,
-          "sn": 17,
+          "sn": "17",
           "name": "Filip Švrček",
           "category": "(35-39)",
           "laps": [
@@ -236,7 +236,7 @@
         },
         {
           "place": 6,
-          "sn": 19,
+          "sn": "19",
           "name": "Jakub Kolman",
           "category": "(45-49)",
           "laps": [
@@ -280,7 +280,7 @@
         },
         {
           "place": 7,
-          "sn": 21,
+          "sn": "21",
           "name": "Stanislav Široký",
           "category": "(40-44)",
           "laps": [
@@ -324,7 +324,7 @@
         },
         {
           "place": 8,
-          "sn": 6,
+          "sn": "6",
           "name": "Ladislav Erbert",
           "category": "(40-44)",
           "laps": [
@@ -368,7 +368,7 @@
         },
         {
           "place": 9,
-          "sn": 28,
+          "sn": "28",
           "name": "Martina Dvořáková",
           "category": "(35-39)",
           "laps": [
@@ -412,7 +412,7 @@
         },
         {
           "place": 10,
-          "sn": 8,
+          "sn": "8",
           "name": "Miroslav Zemánek",
           "category": "(40-44)",
           "laps": [
@@ -456,7 +456,7 @@
         },
         {
           "place": 11,
-          "sn": 99,
+          "sn": "99",
           "name": "Stanislav Sotolář",
           "category": "(50-54)",
           "laps": [
@@ -500,7 +500,7 @@
         },
         {
           "place": 12,
-          "sn": 22,
+          "sn": "22",
           "name": "Michal Krška",
           "category": "(35-39)",
           "laps": [
@@ -544,7 +544,7 @@
         },
         {
           "place": 13,
-          "sn": 13,
+          "sn": "13",
           "name": "David Knotek",
           "category": "(35-39)",
           "laps": [
@@ -588,7 +588,7 @@
         },
         {
           "place": 14,
-          "sn": 14,
+          "sn": "14",
           "name": "Pavel Kinc",
           "category": "(45-49)",
           "laps": [
@@ -632,7 +632,7 @@
         },
         {
           "place": 15,
-          "sn": 5,
+          "sn": "5",
           "name": "Martin Řezáč",
           "category": "(35-39)",
           "laps": [
@@ -676,7 +676,7 @@
         },
         {
           "place": 16,
-          "sn": 2,
+          "sn": "2",
           "name": "Zdeněk Novák",
           "category": "(55-59)",
           "laps": [
@@ -720,7 +720,7 @@
         },
         {
           "place": 17,
-          "sn": 18,
+          "sn": "18",
           "name": "Michal Komarek",
           "category": "(40-44)",
           "laps": [
@@ -764,7 +764,7 @@
         },
         {
           "place": 18,
-          "sn": 20,
+          "sn": "20",
           "name": "Pavel Sinkule",
           "category": "(40-44)",
           "laps": [
@@ -808,7 +808,7 @@
         },
         {
           "place": 19,
-          "sn": 16,
+          "sn": "16",
           "name": "Jana Kakáčová",
           "category": "(45-49)",
           "laps": [
@@ -852,7 +852,7 @@
         },
         {
           "place": 20,
-          "sn": 9,
+          "sn": "9",
           "name": "Jiří Šplíchal",
           "category": "",
           "laps": [
@@ -896,7 +896,7 @@
         },
         {
           "place": 21,
-          "sn": 25,
+          "sn": "25",
           "name": "Daniel Brázdil",
           "category": "(45-49)",
           "laps": [
@@ -940,7 +940,7 @@
         },
         {
           "place": 22,
-          "sn": 26,
+          "sn": "26",
           "name": "Jiří Vávrů",
           "category": "(45-49)",
           "laps": [
@@ -984,7 +984,7 @@
         },
         {
           "place": 23,
-          "sn": 12,
+          "sn": "12",
           "name": "Martin Macháček",
           "category": "(65-69)",
           "laps": [
@@ -1028,7 +1028,7 @@
         },
         {
           "place": 24,
-          "sn": 27,
+          "sn": "27",
           "name": "Alena Žákovská",
           "category": "(55-59)",
           "laps": [
@@ -1072,7 +1072,7 @@
         },
         {
           "place": 25,
-          "sn": 10,
+          "sn": "10",
           "name": "Martina Ježová",
           "category": "(45-49)",
           "laps": [
@@ -1116,7 +1116,7 @@
         },
         {
           "place": 26,
-          "sn": 4,
+          "sn": "4",
           "name": "Martina Němečková",
           "category": "(55-59)",
           "laps": [
@@ -1160,7 +1160,7 @@
         },
         {
           "place": null,
-          "sn": 15,
+          "sn": "15",
           "name": "Martina Jurgová",
           "category": "",
           "dnf": true,
@@ -1168,7 +1168,7 @@
         },
         {
           "place": null,
-          "sn": 7,
+          "sn": "7",
           "name": "Stanislav Ďurík",
           "category": "",
           "dnf": true,
@@ -1176,7 +1176,7 @@
         },
         {
           "place": null,
-          "sn": 11,
+          "sn": "11",
           "name": "Václav Mensa",
           "category": "",
           "dnf": true,
@@ -1192,7 +1192,7 @@
       "results": [
         {
           "place": 1,
-          "sn": 108,
+          "sn": "108",
           "name": "Zdeněk Velocha",
           "category": "(Mm)",
           "laps": [
@@ -1224,7 +1224,7 @@
         },
         {
           "place": 2,
-          "sn": 104,
+          "sn": "104",
           "name": "Jan Horký",
           "category": "(Mm)",
           "laps": [
@@ -1256,7 +1256,7 @@
         },
         {
           "place": 3,
-          "sn": 107,
+          "sn": "107",
           "name": "Pavel Nosek",
           "category": "(Mm)",
           "laps": [
@@ -1288,7 +1288,7 @@
         },
         {
           "place": 4,
-          "sn": 101,
+          "sn": "101",
           "name": "Tereza Krakovičová",
           "category": "(Mz)",
           "laps": [
@@ -1320,7 +1320,7 @@
         },
         {
           "place": 5,
-          "sn": 102,
+          "sn": "102",
           "name": "Roman Šůstek",
           "category": "(Mm)",
           "laps": [
@@ -1352,7 +1352,7 @@
         },
         {
           "place": 6,
-          "sn": 110,
+          "sn": "110",
           "name": "Eva Adamová",
           "category": "(Mz)",
           "laps": [
@@ -1384,7 +1384,7 @@
         },
         {
           "place": 7,
-          "sn": 106,
+          "sn": "106",
           "name": "Milan Daněk",
           "category": "(Mm)",
           "laps": [
@@ -1416,7 +1416,7 @@
         },
         {
           "place": 8,
-          "sn": 105,
+          "sn": "105",
           "name": "Petra Ťupková",
           "category": "(Mz)",
           "laps": [
@@ -1448,7 +1448,7 @@
         },
         {
           "place": null,
-          "sn": 103,
+          "sn": "103",
           "name": "Jan Hebelka",
           "category": "",
           "dnf": true,
@@ -1456,7 +1456,7 @@
         },
         {
           "place": null,
-          "sn": 109,
+          "sn": "109",
           "name": "Vilma Podmelová",
           "category": "",
           "dnf": true,
@@ -1471,7 +1471,7 @@
       "results": [
         {
           "place": 1,
-          "sn": 254,
+          "sn": "254",
           "name": "Vlastimil Lysák",
           "category": "(10m)",
           "laps": [
@@ -1486,7 +1486,7 @@
         },
         {
           "place": 2,
-          "sn": 252,
+          "sn": "252",
           "name": "Martin Vodák",
           "category": "(10m)",
           "laps": [
@@ -1501,7 +1501,7 @@
         },
         {
           "place": 3,
-          "sn": 230,
+          "sn": "230",
           "name": "Ondřej Jágr",
           "category": "(10m)",
           "laps": [
@@ -1516,7 +1516,7 @@
         },
         {
           "place": 4,
-          "sn": 253,
+          "sn": "253",
           "name": "Jiří Potůček",
           "category": "(10m)",
           "laps": [
@@ -1531,7 +1531,7 @@
         },
         {
           "place": 5,
-          "sn": 226,
+          "sn": "226",
           "name": "Martin Šperka",
           "category": "(10m)",
           "laps": [
@@ -1546,7 +1546,7 @@
         },
         {
           "place": 6,
-          "sn": 227,
+          "sn": "227",
           "name": "Tomáš Jančík",
           "category": "(10m)",
           "laps": [
@@ -1561,7 +1561,7 @@
         },
         {
           "place": 7,
-          "sn": 223,
+          "sn": "223",
           "name": "Vladimír Ondruška",
           "category": "(10m)",
           "laps": [
@@ -1576,7 +1576,7 @@
         },
         {
           "place": 8,
-          "sn": 240,
+          "sn": "240",
           "name": "Steve Chalk",
           "category": "(10m)",
           "laps": [
@@ -1591,7 +1591,7 @@
         },
         {
           "place": 9,
-          "sn": 239,
+          "sn": "239",
           "name": "Ondřej Buš",
           "category": "(10m)",
           "laps": [
@@ -1606,7 +1606,7 @@
         },
         {
           "place": 10,
-          "sn": 242,
+          "sn": "242",
           "name": "Martin Šerák",
           "category": "(10m)",
           "laps": [
@@ -1621,7 +1621,7 @@
         },
         {
           "place": 11,
-          "sn": 221,
+          "sn": "221",
           "name": "Petr Meluzín",
           "category": "(10m)",
           "laps": [
@@ -1636,7 +1636,7 @@
         },
         {
           "place": 12,
-          "sn": 246,
+          "sn": "246",
           "name": "Slávek Pícha",
           "category": "(10m)",
           "laps": [
@@ -1651,7 +1651,7 @@
         },
         {
           "place": 13,
-          "sn": 224,
+          "sn": "224",
           "name": "Jan Ondruška",
           "category": "(10m)",
           "laps": [
@@ -1666,7 +1666,7 @@
         },
         {
           "place": 14,
-          "sn": 229,
+          "sn": "229",
           "name": "Pavel Novák",
           "category": "(10m)",
           "laps": [
@@ -1681,7 +1681,7 @@
         },
         {
           "place": 15,
-          "sn": 228,
+          "sn": "228",
           "name": "Jakub Kunc",
           "category": "(10m)",
           "laps": [
@@ -1696,7 +1696,7 @@
         },
         {
           "place": 16,
-          "sn": 256,
+          "sn": "256",
           "name": "Vladimír Matěna",
           "category": "(10m)",
           "laps": [
@@ -1711,7 +1711,7 @@
         },
         {
           "place": 17,
-          "sn": 248,
+          "sn": "248",
           "name": "Radek Horský",
           "category": "(10m)",
           "laps": [
@@ -1726,7 +1726,7 @@
         },
         {
           "place": 18,
-          "sn": 247,
+          "sn": "247",
           "name": "Petr Palán",
           "category": "(10m)",
           "laps": [
@@ -1741,7 +1741,7 @@
         },
         {
           "place": 19,
-          "sn": 234,
+          "sn": "234",
           "name": "Pavel Svoboda",
           "category": "(10m)",
           "laps": [
@@ -1756,7 +1756,7 @@
         },
         {
           "place": 20,
-          "sn": 235,
+          "sn": "235",
           "name": "Petr Šamonil",
           "category": "(10m)",
           "laps": [
@@ -1771,7 +1771,7 @@
         },
         {
           "place": 21,
-          "sn": 255,
+          "sn": "255",
           "name": "Martin Sobotka",
           "category": "(10m)",
           "laps": [
@@ -1786,7 +1786,7 @@
         },
         {
           "place": 22,
-          "sn": 236,
+          "sn": "236",
           "name": "Jana Srnská",
           "category": "(10z)",
           "laps": [
@@ -1801,7 +1801,7 @@
         },
         {
           "place": 23,
-          "sn": 237,
+          "sn": "237",
           "name": "Libor Jüthner",
           "category": "(10m)",
           "laps": [
@@ -1816,7 +1816,7 @@
         },
         {
           "place": 24,
-          "sn": 238,
+          "sn": "238",
           "name": "Jiří Boháč",
           "category": "(10m)",
           "laps": [
@@ -1831,7 +1831,7 @@
         },
         {
           "place": 25,
-          "sn": 231,
+          "sn": "231",
           "name": "Jan Češka",
           "category": "(10m)",
           "laps": [
@@ -1846,7 +1846,7 @@
         },
         {
           "place": 26,
-          "sn": 111,
+          "sn": "111",
           "name": "Eva Sedláčková",
           "category": "(10z)",
           "laps": [
@@ -1861,7 +1861,7 @@
         },
         {
           "place": 27,
-          "sn": 244,
+          "sn": "244",
           "name": "Jiří Buš",
           "category": "(10m)",
           "laps": [
@@ -1876,7 +1876,7 @@
         },
         {
           "place": 28,
-          "sn": 245,
+          "sn": "245",
           "name": "Roman Buš",
           "category": "(10m)",
           "laps": [
@@ -1891,7 +1891,7 @@
         },
         {
           "place": 29,
-          "sn": 241,
+          "sn": "241",
           "name": "Zuzana Vránová",
           "category": "(10z)",
           "laps": [
@@ -1906,7 +1906,7 @@
         },
         {
           "place": 30,
-          "sn": 258,
+          "sn": "258",
           "name": "Josef Dostál",
           "category": "(10m)",
           "laps": [
@@ -1921,7 +1921,7 @@
         },
         {
           "place": 31,
-          "sn": 257,
+          "sn": "257",
           "name": "Michael Žolcer",
           "category": "(10m)",
           "laps": [
@@ -1936,7 +1936,7 @@
         },
         {
           "place": 32,
-          "sn": 251,
+          "sn": "251",
           "name": "Andrea Jablunková",
           "category": "(10z)",
           "laps": [
@@ -1951,7 +1951,7 @@
         },
         {
           "place": 33,
-          "sn": 222,
+          "sn": "222",
           "name": "Eva Meluzínová",
           "category": "(10z)",
           "laps": [
@@ -1966,7 +1966,7 @@
         },
         {
           "place": 34,
-          "sn": 232,
+          "sn": "232",
           "name": "Romana Jakucová",
           "category": "(10z)",
           "laps": [
@@ -1981,7 +1981,7 @@
         },
         {
           "place": 35,
-          "sn": 233,
+          "sn": "233",
           "name": "Veronika Pešová",
           "category": "(10z)",
           "laps": [
@@ -1996,7 +1996,7 @@
         },
         {
           "place": 36,
-          "sn": 249,
+          "sn": "249",
           "name": "Jan Jablunka",
           "category": "(10m)",
           "laps": [
@@ -2011,7 +2011,7 @@
         },
         {
           "place": 37,
-          "sn": 250,
+          "sn": "250",
           "name": "Dušan Jablunka",
           "category": "(10m)",
           "laps": [
@@ -2026,7 +2026,7 @@
         },
         {
           "place": 38,
-          "sn": 225,
+          "sn": "225",
           "name": "Renáta Žižlavská",
           "category": "(10z)",
           "laps": [
@@ -2041,7 +2041,7 @@
         },
         {
           "place": 39,
-          "sn": 243,
+          "sn": "243",
           "name": "Kateřina Krejčiříková",
           "category": "(10z)",
           "laps": [
@@ -2056,7 +2056,7 @@
         },
         {
           "place": 40,
-          "sn": 220,
+          "sn": "220",
           "name": "Barbora Fleissigová",
           "category": "(10z)",
           "laps": [
