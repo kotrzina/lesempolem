@@ -1,31 +1,39 @@
+import {FC, ReactNode} from "react";
 import {Form} from "react-bootstrap";
-import {ChangeEvent, FC, useState} from "react";
 
 type Props = {
     id: string;
-    label: string | React.ReactNode;
+    label: ReactNode;
     checked: boolean;
-    onChange(v: boolean): void;
+    /** Czech error text; the box is marked invalid while it is set. */
+    error?: string;
+    required?: boolean;
+    disabled: boolean;
+
+    onChange(checked: boolean): void;
 };
 
-export const CheckboxFormField: FC<Props> = (props: Props) => {
-
-    const [isChecked, setChecked] = useState(props.checked)
-
-    function checkedChanged(e: ChangeEvent<HTMLInputElement>) {
-        props.onChange(e.target.checked)
-        setChecked(e.target.checked)
-    }
-
+/** Controlled checkbox with its label and an invalid-feedback text. */
+export const CheckboxFormField: FC<Props> = (props) => {
+    const invalid = props.error !== undefined;
     return (
-        <Form.Group controlId={props.id}>
-            <Form.Check
-                isInvalid={!isChecked}
-                checked={isChecked}
-                type="checkbox"
-                label={props.label}
-                onChange={checkedChanged}
-            />
+        <Form.Group className="mb-3">
+            <Form.Check id={props.id}>
+                <Form.Check.Input
+                    type="checkbox"
+                    name={props.id}
+                    checked={props.checked}
+                    required={props.required}
+                    disabled={props.disabled}
+                    isInvalid={invalid}
+                    aria-describedby={invalid ? `${props.id}-error` : undefined}
+                    onChange={(e) => props.onChange(e.target.checked)}
+                />
+                <Form.Check.Label>{props.label}</Form.Check.Label>
+                <Form.Control.Feedback type="invalid" id={`${props.id}-error`}>
+                    {props.error}
+                </Form.Control.Feedback>
+            </Form.Check>
         </Form.Group>
     );
 };

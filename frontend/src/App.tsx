@@ -20,8 +20,6 @@ import {resultsEditions} from "./data/results";
 
 export default function App() {
 
-    const registrationEnabled = false
-
     return (
         <div id={'app'}>
             <div>
@@ -29,8 +27,7 @@ export default function App() {
                 <div className="content">
                     <Container>
                         <Routes>
-                            <Route path={routes.registration}
-                                   element={<Registration enabled={registrationEnabled}/>}/>
+                            <Route path={routes.registration} element={<Registration/>}/>
                             <Route path={routes.info} element={<Info/>}/>
                             <Route path={routes.video} element={<Video/>}/>
                             <Route path={routes.track} element={<Track/>}/>

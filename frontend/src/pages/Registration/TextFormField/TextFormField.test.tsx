@@ -1,15 +1,15 @@
-import {render, screen, fireEvent} from '@testing-library/react';
+import {render, screen} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {TextFormField} from './TextFormField';
 
 describe('TextFormField', () => {
-    const defaultProps = {
-        id: 'test-field',
+    const props = {
+        id: 'firstName',
         type: 'text' as const,
+        label: 'Jméno',
         value: '',
-        label: 'Test Label',
-        placeholder: 'Enter value',
-        fieldError: false,
-        enabled: true,
+        placeholder: 'Zadej své jméno',
+        disabled: false,
         onChange: vi.fn(),
     };
 
@@ -17,61 +17,50 @@ describe('TextFormField', () => {
         vi.clearAllMocks();
     });
 
-    test('renders label correctly', () => {
-        render(<TextFormField {...defaultProps}/>);
-        expect(screen.getByText('Test Label:')).toBeInTheDocument();
+    test('input is labelled by its label and has the placeholder', () => {
+        render(<TextFormField {...props}/>);
+        const input = screen.getByLabelText('Jméno');
+        expect(input).toHaveAttribute('id', 'firstName');
+        expect(input).toHaveAttribute('placeholder', 'Zadej své jméno');
     });
 
-    test('renders with placeholder', () => {
-        render(<TextFormField {...defaultProps}/>);
-        expect(screen.getByPlaceholderText('Enter value')).toBeInTheDocument();
+    test('is controlled: shows the value prop and reports changes without keeping its own copy', async () => {
+        const {rerender} = render(<TextFormField {...props} value="Jana"/>);
+        const input = screen.getByLabelText('Jméno');
+        expect(input).toHaveValue('Jana');
+
+        await userEvent.type(input, 'x');
+        expect(props.onChange).toHaveBeenLastCalledWith('Janax');
+        // The parent did not update the value, so the input still shows it.
+        expect(input).toHaveValue('Jana');
+
+        rerender(<TextFormField {...props} value="Petr"/>);
+        expect(input).toHaveValue('Petr');
     });
 
-    test('calls onChange when value changes', () => {
-        render(<TextFormField {...defaultProps}/>);
-        const input = screen.getByPlaceholderText('Enter value');
-        fireEvent.change(input, {target: {value: 'new value'}});
-        expect(defaultProps.onChange).toHaveBeenCalledWith('new value');
-    });
-
-    test('is disabled when enabled is false', () => {
-        render(<TextFormField {...defaultProps} enabled={false}/>);
-        const input = screen.getByPlaceholderText('Enter value');
-        expect(input).toBeDisabled();
-    });
-
-    test('shows error state when fieldError is true', () => {
-        render(<TextFormField {...defaultProps} fieldError={true}/>);
-        const input = screen.getByPlaceholderText('Enter value');
-        expect(input).toHaveClass('is-invalid');
-    });
-
-    test('shows error description when provided', () => {
-        render(
-            <TextFormField
-                {...defaultProps}
-                fieldError={true}
-                fieldErrorDescription="This field is required"
-            />
-        );
-        expect(screen.getByText('This field is required')).toBeInTheDocument();
-    });
-
-    test('renders with email type', () => {
-        render(<TextFormField {...defaultProps} type="email"/>);
-        const input = screen.getByPlaceholderText('Enter value');
-        expect(input).toHaveAttribute('type', 'email');
-    });
-
-    test('renders with date type', () => {
-        const {container} = render(<TextFormField {...defaultProps} type="date"/>);
-        const input = container.querySelector('input[type="date"]');
+    test('passes type, required, autoComplete, min and max', () => {
+        render(<TextFormField {...props} id="born" type="date" label="Datum narození" required autoComplete="bday"
+                              min="1920-01-01" max="2027-05-15"/>);
+        const input = screen.getByLabelText('Datum narození');
         expect(input).toHaveAttribute('type', 'date');
+        expect(input).toBeRequired();
+        expect(input).toHaveAttribute('autocomplete', 'bday');
+        expect(input).toHaveAttribute('min', '1920-01-01');
+        expect(input).toHaveAttribute('max', '2027-05-15');
     });
 
-    test('displays current value', () => {
-        render(<TextFormField {...defaultProps} value="current value"/>);
-        const input = screen.getByPlaceholderText('Enter value');
-        expect(input).toHaveValue('current value');
+    test('disabled', () => {
+        render(<TextFormField {...props} disabled/>);
+        expect(screen.getByLabelText('Jméno')).toBeDisabled();
+    });
+
+    test('an error marks the input invalid and shows the text', () => {
+        const {rerender} = render(<TextFormField {...props}/>);
+        expect(screen.getByLabelText('Jméno')).not.toHaveClass('is-invalid');
+
+        rerender(<TextFormField {...props} error="Povinné pole"/>);
+        const input = screen.getByLabelText('Jméno');
+        expect(input).toHaveClass('is-invalid');
+        expect(input).toHaveAccessibleDescription('Povinné pole');
     });
 });
