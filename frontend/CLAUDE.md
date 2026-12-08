@@ -24,7 +24,8 @@ yarn test                     # Run Vitest tests once
 yarn test:watch               # Vitest in watch mode
 yarn coverage                 # Vitest with v8 coverage (summary + coverage/index.html; ≥ 95 % lines enforced for the registration client + validation)
 yarn test src/pages/Info       # Run a single test file / folder
-yarn cypress                  # Run Cypress e2e tests
+yarn e2e                      # Cypress e2e against the production build: `yarn build` first (preview on :3000)
+yarn cypress                  # Cypress run only (a server must already listen on baseUrl)
 yarn cypress-open             # Open Cypress interactive mode
 
 # Linting and types
@@ -75,6 +76,13 @@ This is a React 19 + TypeScript website for the Lesempolem running race event (u
   lap counts, unique starting numbers, year — by `results.test.ts`)
 - **`src/pages/Result/RaceTable/`** - Results table: `buildColumns(race)` in `columns.ts` is the column model (header +
   cell renderer per column; optional columns are shown when any result has the value), `RaceTable` renders it
+- **`cypress/`** - E2E specs (`e2e/*.cy.ts`, TypeScript, own `cypress/tsconfig.json`, part of `tsc -b` and oxlint).
+  The backend API is **always** mocked with `cy.intercept` (fixtures `fixtures/registrations-*.json`);
+  `support/e2e.ts` adds a fallback that answers any unmocked `/v1/registrations` request with 503 (and stubs the
+  third-party embeds), so no test can reach a real backend. Build **without** `VITE_TURNSTILE_SITEKEY` (no widget,
+  token `''`). CI job `e2e` runs `yarn e2e` via `cypress-io/github-action`. Port 3000 busy locally? Run
+  `npx start-server-and-test 'vite preview --port 3101 --strictPort' http://localhost:3101
+  'cypress run --config baseUrl=http://localhost:3101'`
 
 ### Routing
 
