@@ -1,11 +1,13 @@
 # Lesempolem.cz site
 
-Frontend of [lesempolem.cz](https://lesempolem.cz) — running competition in Veselice (Czech Republic).
+Website of [lesempolem.cz](https://lesempolem.cz) — a running race in Veselice (Czech Republic): race info,
+registration and results of past editions.
 
-The app lives in [/frontend](/frontend). DNS is managed in `kozaktomas/infra`; the registration backend lives in
-its own repository.
-
-Current work plan (Lesempolem 2027): [docs/plan-2027.md](docs/plan-2027.md).
+- [`frontend/`](frontend) — the whole site (React + TypeScript + Vite); development, checks and deploy are in
+  [frontend/README.md](frontend/README.md).
+- Registration data is served by `lesempolem-backend` (`https://api.lesempolem.cz`), which lives in its own
+  repository. DNS is managed in `kozaktomas/infra`.
+- Production is deployed by Cloudflare Pages from `main`.
 
 ## Maintainers
 
