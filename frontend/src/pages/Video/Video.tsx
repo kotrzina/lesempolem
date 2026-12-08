@@ -18,7 +18,7 @@ export const Video: FC = () => {
                     {/* oxlint-disable-next-line react/iframe-missing-sandbox */}
                     <iframe
                         className="embed-responsive-item"
-                        src="https://www.youtube.com/embed/bgcMtzmA-7s?rel=0"
+                        src="https://www.youtube-nocookie.com/embed/bgcMtzmA-7s?rel=0"
                         title="Video z trati Lesempolem"
                         loading="lazy"
                         allowFullScreen>

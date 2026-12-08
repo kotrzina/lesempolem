@@ -75,7 +75,7 @@ export const Contact: FC = () => {
                     <h2>Open source</h2>
                     <p>
                         Zdrojové kódy stránky lesempolem.cz jsou dostupné na adrese
-                        <a href={vsLink} rel={'noreferrer'} target={'_blank'}> {vsLink}</a>.
+                        <a href={vsLink} rel={'noopener noreferrer'} target={'_blank'}> {vsLink}</a>.
                         Pull request určitě uvítáme!
                     </p>
                 </Col>
