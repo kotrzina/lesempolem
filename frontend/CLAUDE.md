@@ -44,6 +44,12 @@ This is a React 19 + TypeScript website for the Lesempolem running race event (u
 - **`src/pages/`** - Page components matching routes (Homepage, Registration, Results, Info, Contact, etc.)
 - **`src/components/`** - Reusable UI components (Nav, Footer, GenderIcon, RaceDate, NotFound — the catch-all 404 route);
   no spacer components — vertical gaps are Bootstrap spacing utilities (`mb-3`, `pb-4`, …)
+- **`src/components/Turnstile/`** - Cloudflare Turnstile widget without an npm package: `loadTurnstile()` appends the
+  explicit-render script once per page (cached promise, dropped on a load error so a later mount retries),
+  `<Turnstile siteKey onToken ref>` renders it in Czech and reports `token | null` (`''` once and nothing rendered
+  when `siteKey` is empty); the ref handle has `reset()` — call it after every submit. `window.turnstile` is typed in
+  `src/types/turnstile.d.ts`; tests use a fake `window.turnstile`. Manual check: Cloudflare test site key
+  `1x00000000000000000000AA` (always passes, token `XXXX.DUMMY.TOKEN.XXXX`)
 - **`scripts/`** - Node ESM helper scripts, not bundled (`update-results.mjs` post-processes an exported results file,
   `normalize-sn.mjs` turns numeric starting numbers into strings; usage in their headers)
 - **`src/config/env.ts`** - Build-time config from Vite env vars (typed in `src/vite-env.d.ts`, documented in
