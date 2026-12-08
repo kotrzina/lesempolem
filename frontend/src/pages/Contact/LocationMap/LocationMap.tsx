@@ -6,6 +6,13 @@ import "./LocationMap.css";
 import rocketIcon from "./img/rocket.png";
 import parkingIcon from "./img/parking.png";
 
+function createIcon(iconUrl: string, size: number): Icon {
+    return new Icon({
+        iconUrl: iconUrl,
+        iconSize: [size, size],
+    });
+}
+
 export const LocationMap: FC = () => {
 
     const key = "imrnXWXDs-DB0RyF8CEB3Cskc8qEP5VTPDAloE1K874"
@@ -26,13 +33,6 @@ export const LocationMap: FC = () => {
         lng: 16.7069583,
     }
 
-    function createIcon(iconUrl: string, size: number): Icon {
-        return new Icon({
-            iconUrl: iconUrl,
-            iconSize: [size, size],
-        });
-    }
-
     return (
         <Row>
             <Col md={12} className={"mb-4"}>
@@ -42,7 +42,7 @@ export const LocationMap: FC = () => {
                         <TileLayer url={url}/>
 
                         <Marker position={parking} icon={createIcon(parkingIcon, 24)}>
-                            <Popup>Parkovaní</Popup>
+                            <Popup>Parkování</Popup>
                         </Marker>
 
                         <Marker position={kd} icon={createIcon(rocketIcon, 28)}>

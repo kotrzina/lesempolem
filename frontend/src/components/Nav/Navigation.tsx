@@ -18,7 +18,7 @@ export const NavBar: FC = () => {
                 <Container className={"smol"}>
                     <Navbar.Toggle aria-controls="basic-navbar-nav" onClick={() => setExpanded(!expanded)}/>
                     <Navbar.Collapse id="basic-navbar-nav">
-                        <Nav className="mr-auto">
+                        <Nav className="me-auto">
                             <NavItem clicked={collapseNav} url={Address.homepage} title={'Lesempolem'}/>
                             <NavItem clicked={collapseNav} url={Address.registration} title={'Registrace'}/>
                             <NavItem clicked={collapseNav} url={Address.info} title={'Informace'}/>
@@ -34,7 +34,6 @@ export const NavBar: FC = () => {
     )
 };
 
- 
 interface NavItemProps {
     url: string;
     title: string;
@@ -50,6 +49,4 @@ export const NavItem: React.FC<NavItemProps> = (props) => {
             {props.title}
         </NavLink>
     );
-    // <NavLink onClick={() => props.clicked()} activeClassName={'selected'} exact={true}
-    //          to={props.url}>{props.title}</NavLink>
 };

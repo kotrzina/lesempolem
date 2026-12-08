@@ -24,7 +24,7 @@ export const Footer: FC = () => (
                     image={DobryDost}
                 />
                 <Sponsor
-                    name={'Vše pro cyklistiku a outdoor'}
+                    name={'Kola Novák - vše pro cyklistiku a outdoor'}
                     link={'https://kolanovak.cz/'}
                     image={KolaNovakImage}
                 />
@@ -43,9 +43,9 @@ export const Footer: FC = () => (
                     link={'https://www.top-polep.cz/'}
                     image={TopPolepImage}
                 />
+                {/* No website is known for Kotržina, so the logo is shown without a link. */}
                 <Sponsor
                     name={'Společenství přátel Kotržiny'}
-                    link={'#'}
                     image={KotrzinaImage}
                 />
             </Row>
@@ -55,12 +55,20 @@ export const Footer: FC = () => (
 
 interface SponsorProps {
     name: string;
-    link: string;
+    /** Sponsor website (opens in a new tab); without it the logo is not a link. */
+    link?: string;
     image: string;
 }
 
-const Sponsor: React.FC<SponsorProps> = (props) => (
-    <a rel="noreferrer" target={'_blank'} href={props.link}>
-        <img src={props.image} alt={props.name}/>
-    </a>
-);
+export const Sponsor: FC<SponsorProps> = (props) => {
+    const logo = <img src={props.image} alt={props.name}/>
+    if (!props.link) {
+        return <span className={'sponsor'}>{logo}</span>
+    }
+
+    return (
+        <a className={'sponsor'} rel="noopener noreferrer" target={'_blank'} href={props.link}>
+            {logo}
+        </a>
+    )
+};
