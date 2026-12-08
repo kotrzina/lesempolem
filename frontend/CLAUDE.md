@@ -11,23 +11,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 # Development
-yarn start                    # Run dev server on http://localhost:3000
+yarn dev                      # Vite dev server on http://localhost:3000
 
 # Build
-yarn build                    # Production build to /build folder
+yarn build                    # tsc -b + production build to /build folder
+yarn preview                  # Serve /build on http://localhost:3000
 
 # Testing
-yarn test                     # Run Jest tests
-yarn test -- --testPathPattern="ComponentName"  # Run single test file
+yarn test                     # Run Vitest tests once
+yarn test:watch               # Vitest in watch mode
+yarn test src/components/Break  # Run a single test file / folder
 yarn cypress                  # Run Cypress e2e tests
 yarn cypress-open             # Open Cypress interactive mode
 
-# Linting
-yarn lint                     # Check for linting errors
-yarn fix                      # Auto-fix linting errors
-```
+# Linting and types
+yarn lint                     # oxlint (config .oxlintrc.json)
+yarn typecheck                # tsc -b
 
-Note: With Node 17+, you may need `export NODE_OPTIONS=--openssl-legacy-provider` before running commands.
+# Local gate (lint + typecheck + test + build)
+yarn run check                # NOT `yarn check` - that is Yarn Classic's built-in lockfile check
+```
 
 ## Architecture
 
@@ -37,7 +40,7 @@ This is a React 19 + TypeScript website for the Lesempolem running race event (u
 
 - **`src/pages/`** - Page components matching routes (Homepage, Registration, Results, Info, Contact, etc.)
 - **`src/components/`** - Reusable UI components (Nav, Footer, Break, Photo, GenderIcon, LpDate)
-- **`src/api/backend.ts`** - API client for racer registration (uses `REACT_APP_BACKEND_URL` env var)
+- **`src/api/backend.ts`** - API client for racer registration (backend URL still hardcoded; Vite env vars are typed in `src/vite-env.d.ts`)
 - **`src/Address.ts`** - Route path definitions (enum)
 
 ### Routing

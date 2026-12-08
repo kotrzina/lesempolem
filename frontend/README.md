@@ -1,25 +1,27 @@
-# Getting Started with Lesempolem React App
+# Lesempolem frontend
+
+React + TypeScript site of the Lesempolem race, built with Vite. Package manager is Yarn Classic 1.22.22.
 
 ## Development
 
-In the project directory, you can run:
-
 ```bash
-export NODE_OPTIONS=--openssl-legacy-provider # might be useful with node 17
-yarn start
+yarn install
+yarn dev        # dev server on http://localhost:3000
 ```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Copy `.env.example` to `.env.local` to override the environment variables.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Checks
+
+```bash
+yarn run check  # lint (oxlint) + typecheck (tsc -b) + tests (Vitest) + production build
+```
+
+Use `yarn run check`, not `yarn check`: Yarn Classic has a built-in `check` command that shadows the script.
 
 ## Production build
 
 ```bash
-yarn build
+yarn build      # output in build/ (published by Cloudflare Pages)
+yarn preview    # serve build/ on http://localhost:3000
 ```
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
