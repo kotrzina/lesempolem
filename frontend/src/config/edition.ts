@@ -21,9 +21,9 @@ export interface Edition {
 }
 
 export const edition: Edition = {
-    year: 2026,
-    raceDate: '2026-05-16',
-    phase: 'post-race',
-    previousResultsSlug: '2025',
+    year: 2027,
+    raceDate: '2027-05-15',
+    phase: 'pre-race',
+    previousResultsSlug: '2026',
     photoAlbums: [{author: 'Dan Orálek', url: 'https://www.rajce.idnes.cz/dao/album/lesempolem-2026'}],
 }
