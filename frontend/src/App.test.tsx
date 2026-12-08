@@ -25,6 +25,16 @@ describe('App routing', () => {
         expect(screen.queryByText('Stránka nenalezena')).not.toBeInTheDocument();
     });
 
+    test('the page content is the one main landmark', () => {
+        render(
+            <MemoryRouter initialEntries={['/podminky.html']}>
+                <App/>
+            </MemoryRouter>
+        );
+        expect(screen.getByRole('main')).toContainElement(
+            screen.getByRole('heading', {level: 1, name: 'Podmínky registrace'}));
+    });
+
     test('results page of a known edition is generated from the manifest', async () => {
         render(
             <MemoryRouter initialEntries={['/vysledky-2024-borak.html']}>

@@ -33,3 +33,12 @@
 }
 
 
+
+/* The widest logo (Top Polep, ~410 px) overflowed a 390 px phone and made the whole page scroll sideways. Keep every
+   logo inside the viewport minus the 38 px side margins; wider screens are unaffected (logos are narrower there). */
+@media (max-width: 575.98px) {
+    #sponsors .sponsor img {
+        max-width: calc(100vw - 100px);
+        height: auto;
+    }
+}

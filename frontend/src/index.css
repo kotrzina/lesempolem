@@ -40,6 +40,19 @@ code {
   margin-bottom: 1.3rem;
 }
 
+/* An h2 that must look like Bootstrap's h3 (person names on the contacts page): undo the #app h2 rule above. */
+#app h2.h3 {
+  font-size: calc(1.3rem + 0.6vw);
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 1200px) {
+  #app h2.h3 {
+    font-size: 1.75rem;
+  }
+}
+
 
 .navbar-nav {
   padding-bottom: 0;

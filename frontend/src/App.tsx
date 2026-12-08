@@ -24,7 +24,8 @@ export default function App() {
         <div id={'app'}>
             <div>
                 <NavBar/>
-                <div className="content">
+                {/* The page body is the main landmark (Lighthouse/axe landmark-one-main). */}
+                <main className="content">
                     <Container>
                         <Routes>
                             <Route path={routes.registration} element={<Registration/>}/>
@@ -47,7 +48,7 @@ export default function App() {
                             <Route path="*" element={<NotFound/>}/>
                         </Routes>
                     </Container>
-                </div>
+                </main>
             </div>
             <Footer/>
         </div>
