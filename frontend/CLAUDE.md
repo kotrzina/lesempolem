@@ -42,18 +42,22 @@ This is a React 19 + TypeScript website for the Lesempolem running race event (u
 
 - **`src/pages/`** - Page components matching routes (Homepage, Registration, Results, Info, Contact, etc.)
 - **`src/components/`** - Reusable UI components (Nav, Footer, Break, GenderIcon, RaceDate, NotFound — the catch-all 404 route)
-- **`scripts/`** - Node ESM helper scripts, not bundled (`update-results.mjs` post-processes an exported results file; usage in its header)
+- **`scripts/`** - Node ESM helper scripts, not bundled (`update-results.mjs` post-processes an exported results file,
+  `normalize-sn.mjs` turns numeric starting numbers into strings; usage in their headers)
 - **`src/api/backend.ts`** - API client for racer registration (backend URL still hardcoded; Vite env vars are typed in `src/vite-env.d.ts`)
 - **`src/routes.ts`** - Route paths (`routes` object) + `resultsPath(slug)` → `/vysledky-<slug>.html`
 - **`src/config/edition.ts`** - The current edition: year, race date, homepage phase (`pre-race` promotes registration,
   `post-race` results + photos), previous results slug, photo albums. The **only** place with the year/date — switch
   a year by editing this file (`src/utils/date.ts` `formatRaceDate` formats the date, `RaceDate` renders it)
 - **`src/data/results/`** - Results JSON per edition (`<slug>.json`) + `index.ts` manifest (`resultsEditions`, newest
-  first; types in `src/types/results.ts`)
+  first; types in `src/types/results.ts`, checked against every file at compile time and in detail — unknown keys,
+  lap counts, unique starting numbers, year — by `results.test.ts`)
+- **`src/pages/Result/RaceTable/`** - Results table: `buildColumns(race)` in `columns.ts` is the column model (header +
+  cell renderer per column; optional columns are shown when any result has the value), `RaceTable` renders it
 
 ### Routing
 
-Routes defined in `App.tsx` using React Router v7 (`BrowserRouter` lives in `main.tsx`, so tests render `<App/>` inside a `MemoryRouter`); unknown URLs fall through to the `*` route (`NotFound`). URLs use Czech names (e.g., `/registrace.html`, `/vysledky.html`). Results routes are generated from the results manifest, one explicit path per edition (`/vysledky-{slug}.html` — React Router does not support a param inside a segment); an unknown year falls through to `NotFound`. Adding results = drop `<slug>.json` into `src/data/results/` and add an entry at the top of `resultsEditions`.
+Routes defined in `App.tsx` using React Router v7 (`BrowserRouter` lives in `main.tsx`, so tests render `<App/>` inside a `MemoryRouter`); unknown URLs fall through to the `*` route (`NotFound`). URLs use Czech names (e.g., `/registrace.html`, `/vysledky.html`). Results routes are generated from the results manifest, one explicit path per edition (`/vysledky-{slug}.html` — React Router does not support a param inside a segment); an unknown year falls through to `NotFound`. Adding results = drop `<slug>.json` into `src/data/results/` (run `node scripts/normalize-sn.mjs` if the export has numeric `sn`) and add an entry at the top of `resultsEditions`; `yarn test src/data/results` tells what does not fit the types.
 
 ### Data Patterns
 

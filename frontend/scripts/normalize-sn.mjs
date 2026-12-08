@@ -21,7 +21,12 @@ const RESULTS_DIR = "src/data/results"
 
 const files = process.argv.length > 2
     ? process.argv.slice(2)
-    : fs.readdirSync(RESULTS_DIR).filter((f) => f.endsWith(".json")).sort().map((f) => path.join(RESULTS_DIR, f))
+    : fs.readdirSync(RESULTS_DIR).filter((f) => f.endsWith(".json")).toSorted().map((f) => path.join(RESULTS_DIR, f))
+
+/** JSON with every `sn` as a string: equal for the file before and after a correct rewrite. */
+function stringify(data) {
+    return JSON.stringify(data, (key, value) => (key === "sn" ? String(value) : value))
+}
 
 for (const file of files) {
     const before = fs.readFileSync(file, "utf8")
@@ -32,7 +37,6 @@ for (const file of files) {
     })
 
     // Safety net: the rewrite must not change anything but the type of `sn`.
-    const stringify = (data) => JSON.stringify(data, (key, value) => (key === "sn" ? String(value) : value))
     if (stringify(JSON.parse(before)) !== stringify(JSON.parse(after))) {
         console.error(`${file}: the rewrite changed more than sn, file left as it was`)
         process.exitCode = 1
