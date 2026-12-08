@@ -724,7 +724,7 @@
         },
         {
           "place": null,
-          "sn": 36,
+          "sn": "36",
           "name": "Jiří Šplíchal",
           "category": "",
           "dnf": true,
@@ -732,7 +732,7 @@
         },
         {
           "place": null,
-          "sn": 38,
+          "sn": "38",
           "name": "Petr Polánka",
           "category": "",
           "dnf": true,
@@ -740,7 +740,7 @@
         },
         {
           "place": null,
-          "sn": 39,
+          "sn": "39",
           "name": "Jan Prosr",
           "category": "",
           "dnf": true,
@@ -820,7 +820,7 @@
         },
         {
           "place": null,
-          "sn": 198,
+          "sn": "198",
           "name": "Jan Hebelka",
           "category": "m",
           "dnf": true,
@@ -828,7 +828,7 @@
         },
         {
           "place": null,
-          "sn": 200,
+          "sn": "200",
           "name": "Marek Ledvina",
           "category": "m",
           "dnf": true,
@@ -1504,7 +1504,7 @@
         },
         {
           "place": null,
-          "sn": 112,
+          "sn": "112",
           "name": "Kateřina Kellnerová",
           "category": "ž",
           "dnf": true,
@@ -1512,7 +1512,7 @@
         },
         {
           "place": null,
-          "sn": 133,
+          "sn": "133",
           "name": "Renata Žižlavská",
           "category": "ž",
           "dnf": true,

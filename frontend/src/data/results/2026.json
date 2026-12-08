@@ -21,7 +21,7 @@
         {
           "place": 1,
           "category_place": 1,
-          "sn": 113,
+          "sn": "113",
           "name": "Šunka Jan",
           "club": "KDPM Brno",
           "category": "UMV1",
@@ -67,7 +67,7 @@
         {
           "place": 2,
           "category_place": 1,
-          "sn": 115,
+          "sn": "115",
           "name": "Velocha Zdeněk",
           "club": "Boskovice",
           "category": "UM",
@@ -113,7 +113,7 @@
         {
           "place": 3,
           "category_place": 2,
-          "sn": 114,
+          "sn": "114",
           "name": "Táborský Josef",
           "club": "SK Babice",
           "category": "UMV1",
@@ -159,7 +159,7 @@
         {
           "place": 4,
           "category_place": 2,
-          "sn": 110,
+          "sn": "110",
           "name": "Vybíhal Šimon",
           "club": "Cope de Bois",
           "category": "UM",
@@ -205,7 +205,7 @@
         {
           "place": 5,
           "category_place": 3,
-          "sn": 119,
+          "sn": "119",
           "name": "Skřivánek Martin",
           "club": "Ak Drnovice",
           "category": "UMV1",
@@ -251,7 +251,7 @@
         {
           "place": 6,
           "category_place": 4,
-          "sn": 117,
+          "sn": "117",
           "name": "Sotolář Stanislav",
           "club": "ČAU/Veselice",
           "category": "UMV1",
@@ -297,7 +297,7 @@
         {
           "place": 7,
           "category_place": 1,
-          "sn": 116,
+          "sn": "116",
           "name": "Šošolíková Jana",
           "club": "SIS Construction",
           "category": "UZ",
@@ -343,7 +343,7 @@
         {
           "place": 8,
           "category_place": 5,
-          "sn": 120,
+          "sn": "120",
           "name": "Dufek Jiří",
           "club": "Vranov",
           "category": "UMV1",
@@ -389,7 +389,7 @@
         {
           "place": 9,
           "category_place": 2,
-          "sn": 112,
+          "sn": "112",
           "name": "Subotová Kateřina",
           "club": "Křelov",
           "category": "UZ",
@@ -434,7 +434,7 @@
         },
         {
           "place": null,
-          "sn": 118,
+          "sn": "118",
           "name": "Orálek Daniel",
           "club": "Adamov",
           "category": "UMV1",
@@ -443,7 +443,7 @@
         },
         {
           "place": null,
-          "sn": 111,
+          "sn": "111",
           "name": "Kučírková Aneta",
           "club": "Kotvrdovice",
           "category": "UZ",
@@ -461,7 +461,7 @@
         {
           "place": 1,
           "category_place": 1,
-          "sn": 61,
+          "sn": "61",
           "name": "Musil David",
           "club": "No Miles No Smiles",
           "category": "MM",
@@ -489,7 +489,7 @@
         {
           "place": 2,
           "category_place": 1,
-          "sn": 86,
+          "sn": "86",
           "name": "Bořecký Tomáš",
           "club": "Brno OBL018",
           "category": "MMV1",
@@ -517,7 +517,7 @@
         {
           "place": 3,
           "category_place": 2,
-          "sn": 74,
+          "sn": "74",
           "name": "Dvořák Míra",
           "club": "Sokol Bystré OBL001",
           "category": "MMV1",
@@ -545,7 +545,7 @@
         {
           "place": 4,
           "category_place": 3,
-          "sn": 83,
+          "sn": "83",
           "name": "Rybář Pavel",
           "club": "Suchdol",
           "category": "MMV1",
@@ -573,7 +573,7 @@
         {
           "place": 5,
           "category_place": 1,
-          "sn": 67,
+          "sn": "67",
           "name": "Urbánová Dana",
           "club": "Letovice",
           "category": "MZV1",
@@ -601,7 +601,7 @@
         {
           "place": 6,
           "category_place": 4,
-          "sn": 76,
+          "sn": "76",
           "name": "Široký Stanislav",
           "club": "AK Blansko Dvorská",
           "category": "MMV1",
@@ -629,7 +629,7 @@
         {
           "place": 7,
           "category_place": 5,
-          "sn": 80,
+          "sn": "80",
           "name": "Borovec Alexandr",
           "club": "Choceň",
           "category": "MMV1",
@@ -657,7 +657,7 @@
         {
           "place": 8,
           "category_place": 2,
-          "sn": 79,
+          "sn": "79",
           "name": "Karásek Radovan",
           "club": "ČAU",
           "category": "MM",
@@ -685,7 +685,7 @@
         {
           "place": 9,
           "category_place": 3,
-          "sn": 69,
+          "sn": "69",
           "name": "Rosecký Martin",
           "club": "STS Chvojkovice-Brod",
           "category": "MM",
@@ -713,7 +713,7 @@
         {
           "place": 10,
           "category_place": 1,
-          "sn": 75,
+          "sn": "75",
           "name": "Mihulová Soňa",
           "club": "Sokol Lomnička",
           "category": "MZ",
@@ -741,7 +741,7 @@
         {
           "place": 11,
           "category_place": 6,
-          "sn": 70,
+          "sn": "70",
           "name": "Vyroubal Drahomír",
           "club": "Makouš a Adouš",
           "category": "MMV1",
@@ -769,7 +769,7 @@
         {
           "place": 12,
           "category_place": 7,
-          "sn": 62,
+          "sn": "62",
           "name": "Ženíšek Ondřej",
           "club": "NCC Plzeň",
           "category": "MMV1",
@@ -797,7 +797,7 @@
         {
           "place": 13,
           "category_place": 4,
-          "sn": 82,
+          "sn": "82",
           "name": "Kotek Martin",
           "club": "Svitávka",
           "category": "MM",
@@ -825,7 +825,7 @@
         {
           "place": 14,
           "category_place": 8,
-          "sn": 78,
+          "sn": "78",
           "name": "Novák Pavel",
           "club": "Suchdol",
           "category": "MMV1",
@@ -853,7 +853,7 @@
         {
           "place": 15,
           "category_place": 5,
-          "sn": 64,
+          "sn": "64",
           "name": "Kop Petr",
           "club": "X team",
           "category": "MM",
@@ -881,7 +881,7 @@
         {
           "place": 16,
           "category_place": 9,
-          "sn": 66,
+          "sn": "66",
           "name": "Zemánek Miroslav",
           "club": "ČAU, z.s.",
           "category": "MMV1",
@@ -909,7 +909,7 @@
         {
           "place": 17,
           "category_place": 10,
-          "sn": 87,
+          "sn": "87",
           "name": "Klíma David",
           "club": "Brno",
           "category": "MMV1",
@@ -937,7 +937,7 @@
         {
           "place": 18,
           "category_place": 2,
-          "sn": 68,
+          "sn": "68",
           "name": "Kuchařová Táňa",
           "club": "Blansko",
           "category": "MZV1",
@@ -965,7 +965,7 @@
         {
           "place": 19,
           "category_place": 11,
-          "sn": 71,
+          "sn": "71",
           "name": "Pelikán Tomáš",
           "club": "Rozběháme Prahu",
           "category": "MMV1",
@@ -993,7 +993,7 @@
         {
           "place": 20,
           "category_place": 1,
-          "sn": 81,
+          "sn": "81",
           "name": "Kucko Miroslav",
           "club": "Liberec",
           "category": "MMV2",
@@ -1021,7 +1021,7 @@
         {
           "place": 21,
           "category_place": 2,
-          "sn": 85,
+          "sn": "85",
           "name": "Pekárková Lucie",
           "club": "Adamov",
           "category": "MZ",
@@ -1049,7 +1049,7 @@
         {
           "place": 22,
           "category_place": 12,
-          "sn": 65,
+          "sn": "65",
           "name": "Raffay Ivan",
           "club": "AK Senics",
           "category": "MMV1",
@@ -1077,7 +1077,7 @@
         {
           "place": 23,
           "category_place": 13,
-          "sn": 84,
+          "sn": "84",
           "name": "Urbánek Ivo",
           "club": "SDH Mezice",
           "category": "MMV1",
@@ -1105,7 +1105,7 @@
         {
           "place": 24,
           "category_place": 6,
-          "sn": 59,
+          "sn": "59",
           "name": "Badal Franta",
           "club": "Zábřeh",
           "category": "MM",
@@ -1133,7 +1133,7 @@
         {
           "place": 25,
           "category_place": 2,
-          "sn": 60,
+          "sn": "60",
           "name": "Badal Stanislav",
           "club": "Zábřeh na Mor.",
           "category": "MMV2",
@@ -1161,7 +1161,7 @@
         {
           "place": 26,
           "category_place": 7,
-          "sn": 72,
+          "sn": "72",
           "name": "Zápotočný Ondřej",
           "club": "Radňov",
           "category": "MM",
@@ -1189,7 +1189,7 @@
         {
           "place": 27,
           "category_place": 1,
-          "sn": 58,
+          "sn": "58",
           "name": "Šlégrová Marcela",
           "club": "Jazykovka Letovice Team",
           "category": "MZV2",
@@ -1213,7 +1213,7 @@
         {
           "place": 28,
           "category_place": 3,
-          "sn": 57,
+          "sn": "57",
           "name": "Daněk Milan",
           "club": "Horizont Kola Novák Blansko",
           "category": "MMV2",
@@ -1236,7 +1236,7 @@
         },
         {
           "place": null,
-          "sn": 77,
+          "sn": "77",
           "name": "Magál Igor",
           "club": "Olomouc",
           "category": "MM",
@@ -1254,7 +1254,7 @@
         {
           "place": 1,
           "category_place": 1,
-          "sn": 1,
+          "sn": "1",
           "name": "Vybíhal Adam",
           "club": "Cope de Bois",
           "category": "KM",
@@ -1270,7 +1270,7 @@
         {
           "place": 2,
           "category_place": 2,
-          "sn": 31,
+          "sn": "31",
           "name": "Krška Michal",
           "club": "Blansko",
           "category": "KM",
@@ -1287,7 +1287,7 @@
         {
           "place": 3,
           "category_place": 3,
-          "sn": 25,
+          "sn": "25",
           "name": "Chalk Steve",
           "category": "KM",
           "laps": [
@@ -1303,7 +1303,7 @@
         {
           "place": 4,
           "category_place": 4,
-          "sn": 26,
+          "sn": "26",
           "name": "Chodur Josef",
           "club": "Brno",
           "category": "KM",
@@ -1320,7 +1320,7 @@
         {
           "place": 5,
           "category_place": 1,
-          "sn": 30,
+          "sn": "30",
           "name": "Nováková Vanda",
           "club": "Moravské Knínice",
           "category": "KZ",
@@ -1337,7 +1337,7 @@
         {
           "place": 6,
           "category_place": 5,
-          "sn": 37,
+          "sn": "37",
           "name": "Novák Zdeněk",
           "club": "Horizont Kola Novák",
           "category": "KM",
@@ -1354,7 +1354,7 @@
         {
           "place": 7,
           "category_place": 6,
-          "sn": 32,
+          "sn": "32",
           "name": "Hegr Jiří",
           "club": "Šošůvka",
           "category": "KM",
@@ -1371,7 +1371,7 @@
         {
           "place": 8,
           "category_place": 7,
-          "sn": 22,
+          "sn": "22",
           "name": "Švancara Petr",
           "club": "KUB",
           "category": "KM",
@@ -1388,7 +1388,7 @@
         {
           "place": 9,
           "category_place": 8,
-          "sn": 2,
+          "sn": "2",
           "name": "Sotolář Adam",
           "club": "Veselice",
           "category": "KM",
@@ -1405,7 +1405,7 @@
         {
           "place": 10,
           "category_place": 2,
-          "sn": 27,
+          "sn": "27",
           "name": "Chodurová Pavla",
           "club": "Chalabala",
           "category": "KZ",
@@ -1422,7 +1422,7 @@
         {
           "place": 11,
           "category_place": 9,
-          "sn": 23,
+          "sn": "23",
           "name": "Pšenčík Jiří",
           "club": "Břeclav",
           "category": "KM",
@@ -1439,7 +1439,7 @@
         {
           "place": 12,
           "category_place": 10,
-          "sn": 18,
+          "sn": "18",
           "name": "Kovář Roman",
           "club": "Minerva Boskovice",
           "category": "KM",
@@ -1456,7 +1456,7 @@
         {
           "place": 13,
           "category_place": 3,
-          "sn": 12,
+          "sn": "12",
           "name": "Havlátová Michaela",
           "club": "Sentice",
           "category": "KZ",
@@ -1473,7 +1473,7 @@
         {
           "place": 14,
           "category_place": 4,
-          "sn": 34,
+          "sn": "34",
           "name": "Přikrylová  Adéla",
           "club": "Blansko",
           "category": "KZ",
@@ -1490,7 +1490,7 @@
         {
           "place": 15,
           "category_place": 11,
-          "sn": 35,
+          "sn": "35",
           "name": "Skoupý Petr",
           "club": "Kluk z plakátu",
           "category": "KM",
@@ -1507,7 +1507,7 @@
         {
           "place": 16,
           "category_place": 5,
-          "sn": 11,
+          "sn": "11",
           "name": "Svobodova Marika",
           "club": "Brno",
           "category": "KZ",
@@ -1524,7 +1524,7 @@
         {
           "place": 17,
           "category_place": 12,
-          "sn": 10,
+          "sn": "10",
           "name": "Svoboda Martin",
           "club": "Brno",
           "category": "KM",
@@ -1541,7 +1541,7 @@
         {
           "place": 18,
           "category_place": 13,
-          "sn": 36,
+          "sn": "36",
           "name": "Skoupý Michal",
           "club": "Kluk z plakátu",
           "category": "KM",
@@ -1558,7 +1558,7 @@
         {
           "place": 19,
           "category_place": 6,
-          "sn": 3,
+          "sn": "3",
           "name": "Haasová Radka",
           "club": "Horizont Blansko",
           "category": "KZ",
@@ -1575,7 +1575,7 @@
         {
           "place": 20,
           "category_place": 7,
-          "sn": 20,
+          "sn": "20",
           "name": "Procházková Tereza",
           "category": "KZ",
           "laps": [
@@ -1591,7 +1591,7 @@
         {
           "place": 21,
           "category_place": 8,
-          "sn": 19,
+          "sn": "19",
           "name": "Voborná Jana",
           "club": "Rock technik-triatlon",
           "category": "KZ",
@@ -1608,7 +1608,7 @@
         {
           "place": 22,
           "category_place": 9,
-          "sn": 4,
+          "sn": "4",
           "name": "Kusá Veronika",
           "club": "Véra",
           "category": "KZ",
@@ -1625,7 +1625,7 @@
         {
           "place": 23,
           "category_place": 14,
-          "sn": 6,
+          "sn": "6",
           "name": "Tváč Josef",
           "club": "Gazarka klub Šaštín",
           "category": "KM",
@@ -1642,7 +1642,7 @@
         {
           "place": 24,
           "category_place": 15,
-          "sn": 17,
+          "sn": "17",
           "name": "Zachoval Martin",
           "club": "Boskovice",
           "category": "KM",
@@ -1659,7 +1659,7 @@
         {
           "place": 25,
           "category_place": 16,
-          "sn": 28,
+          "sn": "28",
           "name": "Šperka Oldřich",
           "club": "Horizont Blansko",
           "category": "KM",
@@ -1676,7 +1676,7 @@
         {
           "place": 26,
           "category_place": 10,
-          "sn": 24,
+          "sn": "24",
           "name": "CHALK Zuzana",
           "category": "KZ",
           "laps": [
@@ -1692,7 +1692,7 @@
         {
           "place": 27,
           "category_place": 11,
-          "sn": 5,
+          "sn": "5",
           "name": "Raffayová Svetlana",
           "club": "AK Senica",
           "category": "KZ",
@@ -1709,7 +1709,7 @@
         {
           "place": 28,
           "category_place": 12,
-          "sn": 29,
+          "sn": "29",
           "name": "Čejková Natálie",
           "club": "Jazykovka Letovice Team",
           "category": "KZ",
@@ -1726,7 +1726,7 @@
         {
           "place": 29,
           "category_place": 17,
-          "sn": 16,
+          "sn": "16",
           "name": "Šmatera Petr",
           "club": "Kunštát",
           "category": "KM",
@@ -1743,7 +1743,7 @@
         {
           "place": 30,
           "category_place": 13,
-          "sn": 21,
+          "sn": "21",
           "name": "Ježová Martina",
           "category": "KZ",
           "laps": [
@@ -1759,7 +1759,7 @@
         {
           "place": 31,
           "category_place": 18,
-          "sn": 33,
+          "sn": "33",
           "name": "🏓 Přikryl Aleš",
           "club": "kluk z plákátu",
           "category": "KM",
@@ -1776,7 +1776,7 @@
         {
           "place": 32,
           "category_place": 14,
-          "sn": 9,
+          "sn": "9",
           "name": "Žákovská Alena",
           "club": "Horizont Blansko",
           "category": "KZ",
@@ -1793,7 +1793,7 @@
         {
           "place": 33,
           "category_place": 15,
-          "sn": 13,
+          "sn": "13",
           "name": "Kadlecová Kateřina",
           "club": "Brno",
           "category": "KZ",
@@ -1810,7 +1810,7 @@
         {
           "place": 34,
           "category_place": 16,
-          "sn": 14,
+          "sn": "14",
           "name": "Krbůšková Mirka",
           "club": "Brno",
           "category": "KZ",
@@ -1827,7 +1827,7 @@
         {
           "place": 35,
           "category_place": 19,
-          "sn": 15,
+          "sn": "15",
           "name": "Sedláček Ivo",
           "club": "Jazykovka Letovice Team",
           "category": "KM",
@@ -1844,7 +1844,7 @@
         {
           "place": 36,
           "category_place": 20,
-          "sn": 38,
+          "sn": "38",
           "name": "Hebelka Jan",
           "club": "Veselice",
           "category": "KM",
@@ -1861,7 +1861,7 @@
         {
           "place": 37,
           "category_place": 21,
-          "sn": 88,
+          "sn": "88",
           "name": "🐕 Hebelka Astro",
           "club": "Veselice",
           "category": "KM",
@@ -1885,7 +1885,7 @@
       "results": [
         {
           "place": 1,
-          "sn": 63,
+          "sn": "63",
           "name": "Bohunický Cyril",
           "club": "ADA Resorts",
           "discipline": "Maraton (42 km)",
@@ -1898,7 +1898,7 @@
         },
         {
           "place": 2,
-          "sn": 7,
+          "sn": "7",
           "name": "Krejčiříková Kateřina",
           "club": "Svatá Kateřina",
           "discipline": "Kolo (14 km)",
@@ -1911,7 +1911,7 @@
         },
         {
           "place": 3,
-          "sn": 8,
+          "sn": "8",
           "name": "Krejčiřík Jan",
           "club": "Svatá Kateřina",
           "discipline": "Kolo (14 km)",

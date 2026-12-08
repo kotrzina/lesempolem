@@ -24,7 +24,7 @@
         {
           "place": 1,
           "category_place": 1,
-          "sn": 9,
+          "sn": "9",
           "name": "Grün Vojtěch",
           "club": "Elite Sport Boskovice/Rozběháme Česko",
           "category": "M",
@@ -41,7 +41,7 @@
         {
           "place": 2,
           "category_place": 1,
-          "sn": 47,
+          "sn": "47",
           "name": "Široký Stanislav",
           "club": "Ak Blansko Dvorská",
           "category": "MV1",
@@ -58,7 +58,7 @@
         {
           "place": 3,
           "category_place": 2,
-          "sn": 38,
+          "sn": "38",
           "name": "Hrnčíř Tomáš",
           "club": "Řícmanice",
           "category": "MV1",
@@ -75,7 +75,7 @@
         {
           "place": 4,
           "category_place": 1,
-          "sn": 8,
+          "sn": "8",
           "name": "Dvořáček Jiří",
           "club": "ELITE SPORT MAX TRAINING Petrovice",
           "category": "MV2",
@@ -92,7 +92,7 @@
         {
           "place": 5,
           "category_place": 3,
-          "sn": 44,
+          "sn": "44",
           "name": "Jančík Tomáš",
           "club": "Elite Sport Boskovice",
           "category": "MV1",
@@ -109,7 +109,7 @@
         {
           "place": 6,
           "category_place": 1,
-          "sn": 83,
+          "sn": "83",
           "name": "Polachová Lenka",
           "club": "Horizont Kola Novák Blansko",
           "category": "Ž",
@@ -126,7 +126,7 @@
         {
           "place": 7,
           "category_place": 4,
-          "sn": 33,
+          "sn": "33",
           "name": "Šamonil Robert",
           "club": "Horizont Kola Novák Blansko",
           "category": "MV1",
@@ -143,7 +143,7 @@
         {
           "place": 8,
           "category_place": 2,
-          "sn": 76,
+          "sn": "76",
           "name": "Beneš Petr",
           "club": "blansko",
           "category": "M",
@@ -160,7 +160,7 @@
         {
           "place": 9,
           "category_place": 3,
-          "sn": 55,
+          "sn": "55",
           "name": "Šindelář Ondřej",
           "club": "Elite Sport Boskovice",
           "category": "M",
@@ -177,7 +177,7 @@
         {
           "place": 10,
           "category_place": 2,
-          "sn": 19,
+          "sn": "19",
           "name": "Grün Gustav",
           "club": "AC Okrouhlá",
           "category": "MV2",
@@ -194,7 +194,7 @@
         {
           "place": 11,
           "category_place": 4,
-          "sn": 7,
+          "sn": "7",
           "name": "Buš Ondřej",
           "club": "Ráječko",
           "category": "M",
@@ -211,7 +211,7 @@
         {
           "place": 12,
           "category_place": 5,
-          "sn": 16,
+          "sn": "16",
           "name": "Weis Josef",
           "club": "Elite Sport Boskovice",
           "category": "MV1",
@@ -228,7 +228,7 @@
         {
           "place": 13,
           "category_place": 6,
-          "sn": 6,
+          "sn": "6",
           "name": "Kinc Pavel",
           "club": "VF Sport Team Černá Hora",
           "category": "MV1",
@@ -245,7 +245,7 @@
         {
           "place": 14,
           "category_place": 3,
-          "sn": 82,
+          "sn": "82",
           "name": "Bachratý Pavel",
           "club": "Blansko",
           "category": "MV2",
@@ -262,7 +262,7 @@
         {
           "place": 15,
           "category_place": 4,
-          "sn": 21,
+          "sn": "21",
           "name": "Jančařík Petr",
           "club": "AAC Brno",
           "category": "MV2",
@@ -279,7 +279,7 @@
         {
           "place": 16,
           "category_place": 5,
-          "sn": 48,
+          "sn": "48",
           "name": "Slezák Matrin",
           "club": "Běžecký klub Brno",
           "category": "M",
@@ -296,7 +296,7 @@
         {
           "place": 17,
           "category_place": 7,
-          "sn": 29,
+          "sn": "29",
           "name": "Sotolář Stanislav",
           "club": "OB Veselice",
           "category": "MV1",
@@ -313,7 +313,7 @@
         {
           "place": 18,
           "category_place": 2,
-          "sn": 17,
+          "sn": "17",
           "name": "Kriklová Alena",
           "club": "Jaroměřice",
           "category": "Ž",
@@ -330,7 +330,7 @@
         {
           "place": 19,
           "category_place": 8,
-          "sn": 13,
+          "sn": "13",
           "name": "Horský Radek",
           "club": "OB Veselice",
           "category": "MV1",
@@ -347,7 +347,7 @@
         {
           "place": 20,
           "category_place": 3,
-          "sn": 66,
+          "sn": "66",
           "name": "Klepalová Kamila",
           "club": "Perunteam Blansko",
           "category": "Ž",
@@ -364,7 +364,7 @@
         {
           "place": 21,
           "category_place": 9,
-          "sn": 79,
+          "sn": "79",
           "name": "Martinek Jan",
           "club": "SC Ráječko",
           "category": "MV1",
@@ -381,7 +381,7 @@
         {
           "place": 22,
           "category_place": 6,
-          "sn": 46,
+          "sn": "46",
           "name": "Fabiánek Jan",
           "club": "Občerstvení Veselice",
           "category": "M",
@@ -398,7 +398,7 @@
         {
           "place": 23,
           "category_place": 4,
-          "sn": 62,
+          "sn": "62",
           "name": "Závodná Pavla",
           "club": "Niva",
           "category": "Ž",
@@ -415,7 +415,7 @@
         {
           "place": 24,
           "category_place": 1,
-          "sn": 50,
+          "sn": "50",
           "name": "Kakáčová Jana",
           "club": "Elite Sport Max Training Blansko",
           "category": "ŽV1",
@@ -432,7 +432,7 @@
         {
           "place": 25,
           "category_place": 5,
-          "sn": 10,
+          "sn": "10",
           "name": "Zoubek Karel",
           "club": "Vanovice",
           "category": "MV2",
@@ -449,7 +449,7 @@
         {
           "place": 26,
           "category_place": 10,
-          "sn": 59,
+          "sn": "59",
           "name": "Macura Jan",
           "club": "Horizont Kola Novák Blansko",
           "category": "MV1",
@@ -466,7 +466,7 @@
         {
           "place": 27,
           "category_place": 6,
-          "sn": 74,
+          "sn": "74",
           "name": "Odehnal Tomáš",
           "club": "Boskovice",
           "category": "MV2",
@@ -483,7 +483,7 @@
         {
           "place": 28,
           "category_place": 7,
-          "sn": 4,
+          "sn": "4",
           "name": "Zemánek Miroslav",
           "club": "Bořitov",
           "category": "M",
@@ -500,7 +500,7 @@
         {
           "place": 29,
           "category_place": 11,
-          "sn": 75,
+          "sn": "75",
           "name": "Manoušek Ivo",
           "club": "Blansko",
           "category": "MV1",
@@ -517,7 +517,7 @@
         {
           "place": 30,
           "category_place": 8,
-          "sn": 78,
+          "sn": "78",
           "name": "Kellner Ondřej",
           "club": "Slavkov",
           "category": "M",
@@ -534,7 +534,7 @@
         {
           "place": 31,
           "category_place": 12,
-          "sn": 80,
+          "sn": "80",
           "name": "Ambros Jiří",
           "club": "Slatinice",
           "category": "MV1",
@@ -551,7 +551,7 @@
         {
           "place": 32,
           "category_place": 9,
-          "sn": 43,
+          "sn": "43",
           "name": "Zavadil Pavel",
           "club": "AT&T",
           "category": "M",
@@ -568,7 +568,7 @@
         {
           "place": 33,
           "category_place": 10,
-          "sn": 12,
+          "sn": "12",
           "name": "Buš Jiří",
           "club": "Rájec-Jestřebí",
           "category": "M",
@@ -585,7 +585,7 @@
         {
           "place": 34,
           "category_place": 13,
-          "sn": 72,
+          "sn": "72",
           "name": "Vrána Filip",
           "club": "Jundrov",
           "category": "MV1",
@@ -602,7 +602,7 @@
         {
           "place": 35,
           "category_place": 2,
-          "sn": 51,
+          "sn": "51",
           "name": "Ondroušková Ivana",
           "club": "Blansko",
           "category": "ŽV1",
@@ -619,7 +619,7 @@
         {
           "place": 36,
           "category_place": 7,
-          "sn": 57,
+          "sn": "57",
           "name": "Münster Libor",
           "club": "Blansko",
           "category": "MV2",
@@ -636,7 +636,7 @@
         {
           "place": 37,
           "category_place": 11,
-          "sn": 5,
+          "sn": "5",
           "name": "Mořický Lukáš",
           "club": "Nesovice",
           "category": "M",
@@ -653,7 +653,7 @@
         {
           "place": 38,
           "category_place": 8,
-          "sn": 61,
+          "sn": "61",
           "name": "Hromek Jiří",
           "club": "FENYX Adamov",
           "category": "MV2",
@@ -670,7 +670,7 @@
         {
           "place": 39,
           "category_place": 1,
-          "sn": 71,
+          "sn": "71",
           "name": "Svoboda Pavel",
           "club": "TJ Sloup",
           "category": "MV3",
@@ -687,7 +687,7 @@
         {
           "place": 40,
           "category_place": 5,
-          "sn": 25,
+          "sn": "25",
           "name": "Krusinova Andrea",
           "club": "Letovice",
           "category": "Ž",
@@ -704,7 +704,7 @@
         {
           "place": 41,
           "category_place": 12,
-          "sn": 39,
+          "sn": "39",
           "name": "Novák Pavel",
           "club": "Suchdol",
           "category": "M",
@@ -721,7 +721,7 @@
         {
           "place": 42,
           "category_place": 13,
-          "sn": 54,
+          "sn": "54",
           "name": "Žejšek Martin",
           "club": "Kašpaři VM",
           "category": "M",
@@ -738,7 +738,7 @@
         {
           "place": 43,
           "category_place": 2,
-          "sn": 65,
+          "sn": "65",
           "name": "Šperka Oldřich",
           "club": "Jedovnice",
           "category": "MV3",
@@ -755,7 +755,7 @@
         {
           "place": 44,
           "category_place": 9,
-          "sn": 84,
+          "sn": "84",
           "name": "Novák Zdeněk",
           "club": "Horizont Kola Novák Blansko",
           "category": "MV2",
@@ -772,7 +772,7 @@
         {
           "place": 45,
           "category_place": 10,
-          "sn": 77,
+          "sn": "77",
           "name": "Lorenc Antonín",
           "club": "Bertík Blansko",
           "category": "MV2",
@@ -789,7 +789,7 @@
         {
           "place": 46,
           "category_place": 14,
-          "sn": 35,
+          "sn": "35",
           "name": "Kacetl Jan",
           "club": "Těchov",
           "category": "M",
@@ -806,7 +806,7 @@
         {
           "place": 47,
           "category_place": 15,
-          "sn": 41,
+          "sn": "41",
           "name": "Novotný Karel",
           "club": "Brno",
           "category": "M",
@@ -823,7 +823,7 @@
         {
           "place": 48,
           "category_place": 6,
-          "sn": 37,
+          "sn": "37",
           "name": "Širůčková Martina",
           "club": "Rehacentrum Letovice",
           "category": "Ž",
@@ -840,7 +840,7 @@
         {
           "place": 49,
           "category_place": 16,
-          "sn": 32,
+          "sn": "32",
           "name": "Fabiánek Filip",
           "club": "OB Veselice",
           "category": "M",
@@ -857,7 +857,7 @@
         {
           "place": 50,
           "category_place": 11,
-          "sn": 11,
+          "sn": "11",
           "name": "Buš Roman",
           "club": "Rájec",
           "category": "MV2",
@@ -874,7 +874,7 @@
         {
           "place": 51,
           "category_place": 1,
-          "sn": 28,
+          "sn": "28",
           "name": "Žákovská alenazak",
           "club": "horizont Blansko",
           "category": "ŽV2",
@@ -891,7 +891,7 @@
         {
           "place": 52,
           "category_place": 14,
-          "sn": 34,
+          "sn": "34",
           "name": "Hlaváč Libor",
           "club": "Brno Borci Zdar!",
           "category": "MV1",
@@ -908,7 +908,7 @@
         {
           "place": 53,
           "category_place": 3,
-          "sn": 63,
+          "sn": "63",
           "name": "Polášková Martina",
           "club": "Blansko",
           "category": "ŽV1",
@@ -925,7 +925,7 @@
         {
           "place": 54,
           "category_place": 3,
-          "sn": 42,
+          "sn": "42",
           "name": "Petřek Zdenek",
           "club": "Sokol Bohuňovice",
           "category": "MV3",
@@ -942,7 +942,7 @@
         {
           "place": 55,
           "category_place": 2,
-          "sn": 56,
+          "sn": "56",
           "name": "Jalová Margita",
           "club": "Elite Sport Boskovice",
           "category": "ŽV2",
@@ -959,7 +959,7 @@
         {
           "place": 56,
           "category_place": 17,
-          "sn": 40,
+          "sn": "40",
           "name": "Petržela Lukáš",
           "club": "Skalice",
           "category": "M",
@@ -976,7 +976,7 @@
         {
           "place": 57,
           "category_place": 18,
-          "sn": 14,
+          "sn": "14",
           "name": "Jančík Petr",
           "club": "Unín 62",
           "category": "M",
@@ -993,7 +993,7 @@
         {
           "place": 58,
           "category_place": 15,
-          "sn": 18,
+          "sn": "18",
           "name": "Kobeda Lubomir",
           "club": "Holubice",
           "category": "MV1",
@@ -1010,7 +1010,7 @@
         {
           "place": 59,
           "category_place": 19,
-          "sn": 15,
+          "sn": "15",
           "name": "Kukla Jan",
           "club": "Telnice",
           "category": "M",
@@ -1027,7 +1027,7 @@
         {
           "place": 60,
           "category_place": 12,
-          "sn": 60,
+          "sn": "60",
           "name": "Daněk Milan",
           "club": "Horizont kola Novák Blansko",
           "category": "MV2",
@@ -1044,7 +1044,7 @@
         {
           "place": 61,
           "category_place": 16,
-          "sn": 58,
+          "sn": "58",
           "name": "Medek Jiří",
           "club": "Černá Hora",
           "category": "MV1",
@@ -1061,7 +1061,7 @@
         {
           "place": 62,
           "category_place": 17,
-          "sn": 26,
+          "sn": "26",
           "name": "Kuběna Vít",
           "club": "Ráječko",
           "category": "MV1",
@@ -1078,7 +1078,7 @@
         {
           "place": 63,
           "category_place": 7,
-          "sn": 85,
+          "sn": "85",
           "name": "Palátová Veronika",
           "club": "Blansko",
           "category": "Ž",
@@ -1095,7 +1095,7 @@
         {
           "place": 64,
           "category_place": 8,
-          "sn": 64,
+          "sn": "64",
           "name": "Sobotková Irena",
           "club": "Macháček a spol.",
           "category": "Ž",
@@ -1112,7 +1112,7 @@
         {
           "place": 65,
           "category_place": 4,
-          "sn": 23,
+          "sn": "23",
           "name": "Střítežská Jolana",
           "club": "Lelekovice",
           "category": "ŽV1",
@@ -1129,7 +1129,7 @@
         {
           "place": 66,
           "category_place": 5,
-          "sn": 49,
+          "sn": "49",
           "name": "Šebková Iva",
           "club": "Blansko",
           "category": "ŽV1",
@@ -1146,7 +1146,7 @@
         {
           "place": 67,
           "category_place": 9,
-          "sn": 27,
+          "sn": "27",
           "name": "Kopecká Barbora",
           "club": "OCR Runners Olomouc",
           "category": "Ž",
@@ -1163,7 +1163,7 @@
         {
           "place": 68,
           "category_place": 10,
-          "sn": 36,
+          "sn": "36",
           "name": "Weisová Barbora",
           "club": "Elite Sport Boskovice",
           "category": "Ž",
@@ -1180,7 +1180,7 @@
         {
           "place": 69,
           "category_place": 13,
-          "sn": 70,
+          "sn": "70",
           "name": "Klepal Petr",
           "club": "PerunTeam Blansko",
           "category": "MV2",
@@ -1197,7 +1197,7 @@
         {
           "place": 70,
           "category_place": 3,
-          "sn": 67,
+          "sn": "67",
           "name": "Klepalová Lenka",
           "club": "PerunTeam Blansko",
           "category": "ŽV2",
@@ -1214,7 +1214,7 @@
         {
           "place": 71,
           "category_place": 4,
-          "sn": 73,
+          "sn": "73",
           "name": "Růžička Bohuslav",
           "club": "SC Ráječko",
           "category": "MV3",
@@ -1231,7 +1231,7 @@
         {
           "place": 72,
           "category_place": 5,
-          "sn": 68,
+          "sn": "68",
           "name": "Stráník Aleš",
           "club": "Blansko",
           "category": "MV3",
@@ -1248,7 +1248,7 @@
         {
           "place": 73,
           "category_place": 6,
-          "sn": 69,
+          "sn": "69",
           "name": "Krejčiříková Kateřina",
           "club": "Svatá Kateřina",
           "category": "ŽV1",
@@ -1265,7 +1265,7 @@
         {
           "place": 74,
           "category_place": 6,
-          "sn": 24,
+          "sn": "24",
           "name": "Hrubý Milan",
           "club": "Blansko",
           "category": "MV3",
@@ -1282,7 +1282,7 @@
         {
           "place": null,
           "category_place": null,
-          "sn": 81,
+          "sn": "81",
           "name": "Macháček Martin",
           "club": "Macháček a spol.",
           "category": "MV3",
@@ -1292,7 +1292,7 @@
         {
           "place": null,
           "category_place": null,
-          "sn": 20,
+          "sn": "20",
           "name": "Grünová Ivana",
           "club": "AC Okrouhlá",
           "category": "ŽV1",
@@ -1302,7 +1302,7 @@
         {
           "place": null,
           "category_place": null,
-          "sn": 22,
+          "sn": "22",
           "name": "Jančaříková Lenka",
           "club": "AAC Brno",
           "category": "ŽV1",

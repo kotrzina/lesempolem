@@ -1032,7 +1032,7 @@
         },
         {
           "place": null,
-          "sn": 48,
+          "sn": "48",
           "name": "Richard Barcal",
           "category": "",
           "dnf": true,
@@ -1040,7 +1040,7 @@
         },
         {
           "place": null,
-          "sn": 64,
+          "sn": "64",
           "name": "Jiří Šplíchal",
           "category": "",
           "dnf": true,
@@ -1280,7 +1280,7 @@
         },
         {
           "place": null,
-          "sn": 149,
+          "sn": "149",
           "name": "Jiří Maňásek",
           "category": "",
           "dnf": true,
