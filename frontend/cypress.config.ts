@@ -1,4 +1,8 @@
+import { createRequire } from 'node:module'
 import { defineConfig } from 'cypress'
+
+// package.json has "type": "module", so the config is ESM and has no global `require`.
+const require = createRequire(import.meta.url)
 
 export default defineConfig({
   viewportWidth: 1000,
