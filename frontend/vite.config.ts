@@ -12,6 +12,8 @@ export default defineConfig({
     },
     preview: {
         port: 3000,
+        // `yarn e2e` waits for this port: never fall back to another one and test a foreign server.
+        strictPort: true,
     },
     build: {
         // Cloudflare Pages is configured to publish frontend/build.

@@ -52,3 +52,39 @@ jobs:
 
       - name: Audit production dependencies
         run: yarn audit --level high --groups dependencies
+
+  e2e:
+    name: E2E (Cypress)
+    needs: frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: frontend/.nvmrc
+
+      - name: Ensure Yarn Classic
+        run: command -v yarn >/dev/null || npm i -g yarn@1.22.22
+
+      # The official action supports Yarn Classic (`yarn --frozen-lockfile`, cached together with the Cypress binary,
+      # keyed on yarn.lock) and `working-directory`. `command` runs our own script: `yarn e2e` serves the production
+      # build with `vite preview` on :3000 and runs Cypress against it. The build has no VITE_TURNSTILE_SITEKEY, so the
+      # registration form works without the Turnstile widget; the backend API is mocked in every spec.
+      - name: Build and run Cypress
+        uses: cypress-io/github-action@v7
+        with:
+          working-directory: frontend
+          build: yarn build
+          command: yarn e2e
+
+      - name: Upload Cypress screenshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cypress-screenshots
+          path: frontend/cypress/screenshots
+          if-no-files-found: ignore
