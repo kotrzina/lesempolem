@@ -6,11 +6,11 @@ describe('CheckboxFormField', () => {
         id: 'test-checkbox',
         label: 'I agree to terms',
         checked: false,
-        onChange: jest.fn(),
+        onChange: vi.fn(),
     };
 
     beforeEach(() => {
-        jest.clearAllMocks();
+        vi.clearAllMocks();
     });
 
     test('renders label correctly', () => {

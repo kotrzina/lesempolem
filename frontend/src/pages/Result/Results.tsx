@@ -68,7 +68,8 @@ export const Results: FC<Props> = (props) => {
     useEffect(() => {
         setSpinner(true)
         setTitle("Výsledky závodu v roce " + props.year)
-        import ('./results/' + props.year + '.json')
+        // Template literal (not string concatenation) so Vite emits one chunk per results/*.json file.
+        import(`./results/${props.year}.json`)
             .then((data => {
                 setCompetition(data.default)
                 setSpinner(false)

@@ -2,7 +2,7 @@ import {FC, useState} from "react";
 import {Navbar, Nav, Container} from "react-bootstrap";
 import {NavLink} from "react-router-dom";
 import './Navigation.css';
-import Address from '../../Address'
+import {Address} from '../../Address';
 
 export const NavBar: FC = () => {
 

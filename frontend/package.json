@@ -2,63 +2,49 @@
   "name": "frontend",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "license": "WTFPL",
   "packageManager": "yarn@1.22.22",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 3000",
+    "typecheck": "tsc -b",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cypress": "cypress run",
+    "cypress-open": "cypress open",
+    "check": "yarn lint && yarn typecheck && yarn test && yarn build"
+  },
   "dependencies": {
-    "19": "^0.0.0",
     "@fortawesome/fontawesome-svg-core": "^7.1.0",
     "@fortawesome/free-solid-svg-icons": "^7.1.0",
     "@fortawesome/react-fontawesome": "^3.1.1",
-    "@testing-library/dom": "^10.4.1",
-    "@testing-library/jest-dom": "^6.9.1",
-    "@testing-library/react": "^16.3.1",
-    "@testing-library/user-event": "^14.6.1",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^25.0.5",
-    "@types/react": "^19.2.8",
-    "@types/react-dom": "^19.2.3",
     "bootstrap": "5.3.8",
     "leaflet": "^1.9.4",
     "react": "^19.2.3",
     "react-bootstrap": "^2.10.10",
     "react-dom": "^19.2.3",
     "react-leaflet": "^5.0.0",
-    "react-router-dom": "^7.12.0",
-    "react-scripts": "5.0.1",
-    "typescript": "^5.9.3",
-    "web-vitals": "^5.1.0"
-  },
-  "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "lint": "eslint src",
-    "fix": "eslint src --fix",
-    "eject": "react-scripts eject",
-    "cypress": "cypress run",
-    "cypress-open": "cypress open"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "react-router-dom": "^7.12.0"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.1",
+    "@testing-library/user-event": "^14.6.1",
     "@types/leaflet": "^1.9.21",
-    "@types/react-router-dom": "^5.3.3",
-    "@typescript-eslint/eslint-plugin": "^8.52.0",
-    "@typescript-eslint/parser": "^8.52.0",
+    "@types/node": "^25.0.5",
+    "@types/react": "^19.2.8",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.3.1",
     "cypress": "^15.8.2",
-    "eslint": "^9.39.2",
-    "eslint-plugin-unused-imports": "^4.3.0",
-    "globals": "^17.0.0"
+    "jsdom": "^31.0.1",
+    "oxlint": "^1.97.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   }
 }

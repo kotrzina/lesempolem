@@ -1,7 +1,7 @@
 import {Button, Col, Row} from "react-bootstrap";
 import {useNavigate} from "react-router-dom";
 import './Homepage.css';
-import Address from "../../Address";
+import {Address} from "../../Address";
 import {useDocumentTitle} from "../../hooks/useDocumentTitle";
 import {FC} from "react";
 
