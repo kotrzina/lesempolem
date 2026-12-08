@@ -22,7 +22,7 @@ yarn preview                  # Serve /build on http://localhost:3000
 # Testing
 yarn test                     # Run Vitest tests once
 yarn test:watch               # Vitest in watch mode
-yarn test src/components/Break  # Run a single test file / folder
+yarn test src/pages/Info       # Run a single test file / folder
 yarn cypress                  # Run Cypress e2e tests
 yarn cypress-open             # Open Cypress interactive mode
 
@@ -41,7 +41,8 @@ This is a React 19 + TypeScript website for the Lesempolem running race event (u
 ### Project Structure
 
 - **`src/pages/`** - Page components matching routes (Homepage, Registration, Results, Info, Contact, etc.)
-- **`src/components/`** - Reusable UI components (Nav, Footer, Break, GenderIcon, RaceDate, NotFound — the catch-all 404 route)
+- **`src/components/`** - Reusable UI components (Nav, Footer, GenderIcon, RaceDate, NotFound — the catch-all 404 route);
+  no spacer components — vertical gaps are Bootstrap spacing utilities (`mb-3`, `pb-4`, …)
 - **`scripts/`** - Node ESM helper scripts, not bundled (`update-results.mjs` post-processes an exported results file,
   `normalize-sn.mjs` turns numeric starting numbers into strings; usage in their headers)
 - **`src/api/backend.ts`** - API client for racer registration (backend URL still hardcoded; Vite env vars are typed in `src/vite-env.d.ts`)
@@ -63,11 +64,13 @@ Routes defined in `App.tsx` using React Router v7 (`BrowserRouter` lives in `mai
 
 - **Registration**: Live API calls via `src/api/backend.ts` (PUT to register, GET to fetch registered racers)
 - **Race Results**: Static JSON files in `src/data/results/{slug}.json`, loaded lazily via the manifest's `load()` (one chunk per edition)
-- **Event Info**: Static JSON in `src/pages/Info/texts.json`
+- **Event Info**: Typed static data in `src/pages/Info/infoData.tsx` (list items are `ReactNode`, links are JSX —
+  no HTML strings / `dangerouslySetInnerHTML`)
 
 ### Key Technologies
 
 - React Bootstrap + Bootstrap 5.3.x for UI
 - Leaflet + react-leaflet for maps
 - FontAwesome for icons
-- All components are functional with hooks
+- All components are functional with hooks; the app runs in `<StrictMode>` (`main.tsx`), so render must stay pure
+  (no counters mutated during render — see `markFees` in `StartingFee`)

@@ -3,77 +3,11 @@ import {CategoryTable} from "./CategoryTable/CategoryTable";
 import {List} from "./List/List";
 import {useNavigate} from "react-router-dom";
 import {routes} from "../../routes";
-import {edition} from "../../config/edition";
-import {formatRaceDate} from "../../utils/date";
 import './Info.css'
 import {StartingFee} from "./StartingFee/StartingFee";
 import {useDocumentTitle} from "../../hooks/useDocumentTitle";
-import {Break} from "../../components/Break/Break";
 import {FC} from "react";
-import {renderToString} from "react-dom/server";
-
-const rules = [
-    "Název: LESEMPOLEM",
-    `Datum: ${formatRaceDate(edition.raceDate, 'short')}`,
-    "Čas startu: 07:00 a 11:00",
-    "Prezence min. 15 minut před startem závodu",
-    "Místo startu: Víceúčelová budova kulturního domu ve Veselici",
-    "Pro zařazení do kategorie je rozhodující rok narození.",
-    "Maraton je zařazen do <a target=\"_blank\" href=\"https://www.oblblansko.cz/index.php?page=terminovka\">Okresní běžecké ligy Blansko</a>"
-];
-
-const track = [
-    "Kolo 14 km",
-    "Trať vede převážně po polních a lesních cestách (90 %) a pouze 10 % po asfaltových cestách"
-];
-
-const registration = {
-    timetable: [
-        { day: "pá", from: "18:00", to: "20:00" },
-        { day: "so", from: "06:00", to: "10:45" }
-    ],
-    note: "Prezence min. 15 min před startem závodu"
-};
-
-const races = [
-    {
-        name: "Ultramaraton",
-        start: "07:00",
-        distance: "84 km",
-        categories: [
-            { name: "Muži do 39 let", gender: "m" },
-            { name: "Muži 40–59 let", gender: "m" },
-            { name: "Muži nad 60 let", gender: "m" },
-            { name: "Ženy do 39 let", gender: "f" },
-            { name: "Ženy 40–59 let", gender: "f" },
-            { name: "Ženy nad 60 let", gender: "f" }
-        ]
-    },
-    {
-        name: "Maraton (OBL)",
-        start: "11:00",
-        distance: "42 km",
-        categories: [
-            { name: "Muži", gender: "m" },
-            { name: "Ženy", gender: "f" }
-        ]
-    },
-    {
-        name: "Kolo",
-        start: "11:00",
-        distance: "14 km",
-        categories: [
-            { name: "Muži", gender: "m" },
-            { name: "Ženy", gender: "f" }
-        ]
-    }
-];
-
-const startingFee = [
-    { name: "Ultramaraton", price: 1000, note: "Pro členy ČAU sleva 200 Kč" },
-    { name: "Maraton", price: 500 },
-    { name: "Kolo", price: 200 }
-];
+import {races, registration, rules, startingFee, track} from "./infoData";
 
 export const Info: FC = () => {
 
@@ -83,14 +17,6 @@ export const Info: FC = () => {
 
     function goto(add: string) {
         navigate(add)
-    }
-
-    function getRaceTrack(): string {
-        return renderToString(
-            <a onClick={() => goto(routes.track)} className={'text-success'}>
-                Detailní informace o trati včetně videa
-            </a>
-        )
     }
 
     return (
@@ -108,7 +34,8 @@ export const Info: FC = () => {
                 </Col>
             </Row>
 
-            <Row>
+            {/* pb-4 + mb-3 = 40 px gap above the footer. */}
+            <Row className={'pb-4 mb-3'}>
                 <Col sm={12} md={6}>
                     <h2>Kategorie a harmonogram</h2>
                     <CategoryTable registration={registration} races={races}/>
@@ -118,7 +45,7 @@ export const Info: FC = () => {
                 <Col sm={12} md={6}>
                     <List header={'Propozice'} items={rules}/>
 
-                    <List header={'Popis tratě'} items={[...track, getRaceTrack()]}/>
+                    <List header={'Popis tratě'} items={track}/>
                     <Button
                         onClick={() => goto(routes.registration)}
                         id={'registration-button'}
@@ -128,7 +55,6 @@ export const Info: FC = () => {
                     </Button>
                 </Col>
             </Row>
-            <Break size={16}/>
         </>
     );
 };

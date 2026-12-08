@@ -1,10 +1,8 @@
-import {FC} from "react";
-
-type Item = string | React.ReactNode;
+import {FC, ReactNode} from "react";
 
 type Props = {
-    header: string | React.ReactNode;
-    items: Item[];
+    header: ReactNode;
+    items: ReactNode[];
 };
 
 export const List: FC<Props> = (props: Props) => {
@@ -12,9 +10,10 @@ export const List: FC<Props> = (props: Props) => {
         <>
             <h2>{props.header}</h2>
             <ul>
-                {props.items.map((item, itemIdx) => {
-                    return <li key={itemIdx} dangerouslySetInnerHTML={{__html: item as string}}></li>
-                })}
+                {props.items.map((item, itemIdx) => (
+                    // Static list of JSX items without an identity of their own; the position is the key.
+                    <li key={itemIdx}>{item}</li>
+                ))}
             </ul>
         </>
     );

@@ -1,6 +1,5 @@
 import {Col, Ratio, Row} from "react-bootstrap";
 import {useDocumentTitle} from "../../hooks/useDocumentTitle";
-import {Break} from "../../components/Break/Break";
 import {FC} from "react";
 
 export const Video: FC = () => {
@@ -8,7 +7,8 @@ export const Video: FC = () => {
     useDocumentTitle("Video")
 
     return (
-        <Row>
+        // pb-4 + mb-3 = 40 px gap above the footer.
+        <Row className={'pb-4 mb-3'}>
             <Col md={12}>
                 <h1>Video - jedno kolo</h1>
                 <Ratio aspectRatio={'16x9'}>
@@ -25,7 +25,6 @@ export const Video: FC = () => {
                     </iframe>
                 </Ratio>
             </Col>
-            <Break size={16}/>
         </Row>
     );
 };

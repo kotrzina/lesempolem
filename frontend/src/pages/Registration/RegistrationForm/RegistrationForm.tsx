@@ -5,7 +5,6 @@ import {routes} from "../../../routes";
 import {TextFormField} from "../TextFormField/TextFormField";
 import {CheckboxFormField} from "../CheckboxFormField/CheckboxFormField";
 import {SelectFormField} from "../SelectFormField/SelectFormField";
-import {Break} from "../../../components/Break/Break";
 
 interface Props {
     enabled: boolean;
@@ -13,26 +12,28 @@ interface Props {
     refreshFn(): void;
 }
 
+// Labels of the submit button.
+const RegReady = "Provést registraci"
+const RegWorking = "..."
+const RegSuccess = "Zaregistrován!"
+
+interface TextInputState {
+    value: string;
+    error: boolean;
+}
+
+interface FlashState {
+    type: "success" | "danger"
+    message: string;
+}
+
+const defaultTextInputState: TextInputState = {value: '', error: false,};
+
+type genderType = 'm' | 'f'; // male, female
+type raceType = '84km' | '42km' | '14km';
+
 export const RegistrationForm: FC<Props> = (props) => {
 
-    const RegReady = "Provést registraci"
-    const RegWorking = "..."
-    const RegSuccess = "Zaregistrován!"
-
-    interface TextInputState {
-        value: string;
-        error: boolean;
-    }
-
-    interface FlashState {
-        type: "success" | "danger"
-        message: string;
-    }
-
-    const defaultTextInputState = {value: '', error: false,};
-
-    type genderType = 'm' | 'f'; // male, female
-    type raceType = '84km' | '42km' | '14km';
     const [name, setName] = useState<TextInputState>(defaultTextInputState)
     const [surname, setSurname] = useState<TextInputState>(defaultTextInputState)
     const [email, setEmail] = useState<TextInputState>(defaultTextInputState)
@@ -142,7 +143,8 @@ export const RegistrationForm: FC<Props> = (props) => {
 
     return (
         <Row>
-            <Col md={12}>
+            {/* mb-4 + pb-1 = 28 px gap under the form. */}
+            <Col md={12} className={'mb-4 pb-1'}>
                 <Alert show={!props.enabled} variant={"danger"}>Registrace není možná.</Alert>
 
                 <Alert show={flash.message !== ""} variant={flash.type}>
@@ -250,7 +252,6 @@ export const RegistrationForm: FC<Props> = (props) => {
                     </Button>
 
                 </Form>
-                <Break size={4}/>
             </Col>
         </Row>
     )

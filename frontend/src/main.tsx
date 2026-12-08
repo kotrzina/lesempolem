@@ -1,5 +1,6 @@
 import './index.css';
 import App from './App';
+import {StrictMode} from "react";
 import {createRoot} from "react-dom/client";
 import {BrowserRouter} from "react-router-dom";
 
@@ -10,8 +11,9 @@ if (window.location.hostname === 'www.lesempolem.cz') {
 
 const root = createRoot(document.getElementById("root") as HTMLElement);
 root.render(
-    /* StrictMode is enabled by task 8 of the 2027 batch (docs/plan-2027.md). */
-    <BrowserRouter>
-        <App/>
-    </BrowserRouter>
+    <StrictMode>
+        <BrowserRouter>
+            <App/>
+        </BrowserRouter>
+    </StrictMode>
 );
