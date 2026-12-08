@@ -1,4 +1,4 @@
-import {Race} from "../Results";
+import {Race} from "../../../types/results";
 import {isMultilap, showCategories, showCategoryPlaces, showClub, showDiscipline} from "./RaceTableModel";
 import {FC} from "react";
 

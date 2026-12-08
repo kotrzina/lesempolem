@@ -4,7 +4,7 @@ import {Link} from "react-router-dom";
 import {DownloadableFiles} from "./DownloadableFiles";
 import {useDocumentTitle} from "../../hooks/useDocumentTitle";
 import {Break} from "../../components/Break/Break";
-import {Address} from "../../Address";
+import {routes} from "../../routes";
 
 export const Track: FC = () => {
 
@@ -15,7 +15,7 @@ export const Track: FC = () => {
             <Col md={12}>
                 <h1>Trať</h1>
 
-                <p>Trať jednoho kola (14 km). Můžeš mrknout i na <Link to={Address.video}>VIDEO.</Link></p>
+                <p>Trať jednoho kola (14 km). Můžeš mrknout i na <Link to={routes.video}>VIDEO.</Link></p>
 
                 <Ratio aspectRatio={'16x9'}>
                     {/* No sandbox: the third-party embed needs allow-scripts together with allow-same-origin

@@ -2,32 +2,15 @@ import {FC} from "react";
 import {Button, Col, Row} from "react-bootstrap";
 import {useNavigate} from "react-router-dom";
 import './ResultList.css'
-import {Address} from "../../Address";
+import {resultsPath} from "../../routes";
+import {resultsEditions} from "../../data/results";
 import {useDocumentTitle} from "../../hooks/useDocumentTitle";
 
-type Props = {
-    years: string[];
-};
-
-/** Human-readable label of a results year slug (button text in the list, heading while loading). */
-export function resultsLabel(year: string): string {
-    if (year === '2024-borak') {
-        return 'Borák 2024'
-    }
-
-    return year
-}
-
-export const ResultList: FC<Props> = (props: Props) => {
+export const ResultList: FC = () => {
 
     useDocumentTitle("Výsledky závodů Lesempolem")
 
     const navigate = useNavigate();
-
-    function goto(year: string): void {
-        const address = Address.resultsPlaceholder.replace(':year', year.toString())
-        navigate(address)
-    }
 
     return (
         <>
@@ -38,14 +21,14 @@ export const ResultList: FC<Props> = (props: Props) => {
             </Row>
 
             <Row id={'resultList'}>
-                {props.years.map((year, yearIdx) => (
-                    <Col md={3} key={yearIdx}>
+                {resultsEditions.map((edition) => (
+                    <Col md={3} key={edition.slug}>
                         <Button
                             size={'lg'}
                             variant={'success'}
-                            onClick={() => goto(year)}
+                            onClick={() => navigate(resultsPath(edition.slug))}
                         >
-                            {resultsLabel(year)}
+                            {edition.label}
                         </Button>
                     </Col>
                 ))}

@@ -1,7 +1,7 @@
 import {FC, useState} from "react";
 import {Alert, Button, Col, Form, Row} from "react-bootstrap";
 import {Racer, registerRacer} from "../../../api/backend";
-import {Address} from "../../../Address";
+import {routes} from "../../../routes";
 import {TextFormField} from "../TextFormField/TextFormField";
 import {CheckboxFormField} from "../CheckboxFormField/CheckboxFormField";
 import {SelectFormField} from "../SelectFormField/SelectFormField";
@@ -231,7 +231,7 @@ export const RegistrationForm: FC<Props> = (props) => {
                         id={'agree'}
                         label={
                             <>
-                                Souhlasím s <a href={Address.rules} target={"_blank"} rel="noreferrer">podmínkami
+                                Souhlasím s <a href={routes.rules} target={"_blank"} rel="noreferrer">podmínkami
                                 registrace</a>
                             </>}
                         checked={true}

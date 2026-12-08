@@ -1,4 +1,7 @@
-const BACKEND_URL: string = "https://lesempolem-backend-460110181987.europe-west1.run.app/lesempolem2026"
+import {edition} from "../config/edition";
+
+// The old backend keeps one collection per edition (`/lesempolem<year>`).
+const BACKEND_URL: string = `https://lesempolem-backend-460110181987.europe-west1.run.app/lesempolem${edition.year}`
 
 /** internal type for frontend application */
 export type     Racer = {

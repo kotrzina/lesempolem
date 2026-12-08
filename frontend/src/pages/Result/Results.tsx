@@ -6,89 +6,48 @@ import {RaceTable} from "./RaceTable/RaceTable";
 import './Results.css'
 import {useDocumentTitle} from "../../hooks/useDocumentTitle";
 import {Break} from "../../components/Break/Break";
-import {resultsLabel} from "../ResultList/ResultList";
+import type {ResultsEdition} from "../../data/results";
+import type {ResultsFile} from "../../types/results";
 
 type Props = {
-    year: string;
+    edition: ResultsEdition;
 }
 
-export type Lap = {
-    lap: number;
-    time: string;
-    diff: string;
-    position?: number;
-    lapTime?: string;
-}
-
-export type Result = {
-    place?: number;
-    category_place?: number;
-    sn: string; // starting number
-    name: string;
-    club?: string;
-    category?: string;
-    discipline?: string;
-    laps: Lap[];
-    dnf?: boolean;
-    dns?: boolean;
-}
-
-export type Race = {
-    title: string;
-    distance: number; // in meters
-    laps: number;
-    lapDistance: number;
-    results: Result[]
-}
-
-export type PhotoAlbum = {
-    author: string;
-    url: string;
-}
-
-type Competition = {
-    title: string;
-    year: number;
-    races: Race[];
-    photoAlbums?: PhotoAlbum[];
-}
-
-/** Loaded data of one results year; `year` says which year it belongs to. */
+/** Loaded data of one edition; `slug` says which edition it belongs to. */
 type LoadState =
-    | {year: string; status: 'loaded'; competition: Competition}
-    | {year: string; status: 'error'}
+    | {slug: string; status: 'loaded'; competition: ResultsFile}
+    | {slug: string; status: 'error'}
 
 export const Results: FC<Props> = (props) => {
 
-    const label = resultsLabel(props.year)
+    const {slug, label, load} = props.edition
     const [, setTitle] = useDocumentTitle("Výsledky závodu");
 
     const [state, setState] = useState<LoadState | null>(null)
 
     useEffect(() => {
-        setTitle("Výsledky závodu v roce " + props.year)
-        // Ignore a response that arrives after the year changed (or the page was left).
+        setTitle("Výsledky závodu v roce " + slug)
+        // Ignore a response that arrives after the edition changed (or the page was left).
         let ignore = false
-        // Template literal (not string concatenation) so Vite emits one chunk per results/*.json file.
-        import(`./results/${props.year}.json`)
-            .then((data: {default: Competition}) => {
+        load()
+            .then((competition) => {
                 if (!ignore) {
-                    setState({year: props.year, status: 'loaded', competition: data.default})
+                    setState({slug, status: 'loaded', competition})
                 }
             })
             .catch((err: unknown) => {
                 console.error(err)
                 if (!ignore) {
-                    setState({year: props.year, status: 'error'})
+                    setState({slug, status: 'error'})
                 }
             })
         return () => {
             ignore = true
         }
-    }, [props.year, setTitle])
+    }, [slug, load, setTitle])
 
-    // Data of a previous year is never shown: until the current year has loaded we are loading.
-    const current = state?.year === props.year ? state : null
+    // Data of a previous edition is never shown: until the current one has loaded we are loading.
+    const current = state?.slug === slug ? state : null
     const competition = current?.status === 'loaded' ? current.competition : null
     const loading = current === null
 

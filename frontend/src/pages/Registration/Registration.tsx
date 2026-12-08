@@ -4,7 +4,7 @@ import {RegistrationForm} from "./RegistrationForm/RegistrationForm";
 import {Registered} from "./Registered/Registered";
 import {fetchRegisteredRacers, Racer} from "../../api/backend";
 import './Registration.css'
-import {LpDate} from "../../components/Date/LpDate";
+import {RaceDate} from "../../components/RaceDate/RaceDate";
 import {Break} from "../../components/Break/Break";
 
 interface Props {
@@ -44,7 +44,7 @@ export const Registration: FC<Props> = (props) => {
             <h1>Registrace</h1>
 
             <p>
-                Předběžná registrace na Lesempolem, které se uskuteční <LpDate type={"lp"} format={"short"}/>.
+                Předběžná registrace na Lesempolem, které se uskuteční <RaceDate format={"short"}/>.
                 Pokud stále nejsi rozhodnutý, rozklikni si další informace o Lesempolem.
             </p>
 
