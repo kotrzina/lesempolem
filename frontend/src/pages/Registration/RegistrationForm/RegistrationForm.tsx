@@ -1,7 +1,7 @@
 import {FC, useState} from "react";
 import {Alert, Button, Col, Form, Row} from "react-bootstrap";
 import {Racer, registerRacer} from "../../../api/backend";
-import Address from "../../../Address";
+import {Address} from "../../../Address";
 import {TextFormField} from "../TextFormField/TextFormField";
 import {CheckboxFormField} from "../CheckboxFormField/CheckboxFormField";
 import {SelectFormField} from "../SelectFormField/SelectFormField";

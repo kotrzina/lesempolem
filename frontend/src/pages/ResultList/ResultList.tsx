@@ -2,7 +2,7 @@ import {FC} from "react";
 import {Button, Col, Row} from "react-bootstrap";
 import {useNavigate} from "react-router-dom";
 import './ResultList.css'
-import Address from "../../Address";
+import {Address} from "../../Address";
 import {useDocumentTitle} from "../../hooks/useDocumentTitle";
 
 type Props = {

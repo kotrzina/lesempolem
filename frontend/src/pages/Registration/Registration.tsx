@@ -30,8 +30,8 @@ export const Registration: FC<Props> = (props) => {
 
         setLoading(true)
         try {
-            const racers = await fetchRegisteredRacers()
-            setRacers(racers)
+            const fetched = await fetchRegisteredRacers()
+            setRacers(fetched)
         } catch (e) {
             console.error(e)
         }

@@ -10,11 +10,11 @@ describe('TextFormField', () => {
         placeholder: 'Enter value',
         fieldError: false,
         enabled: true,
-        onChange: jest.fn(),
+        onChange: vi.fn(),
     };
 
     beforeEach(() => {
-        jest.clearAllMocks();
+        vi.clearAllMocks();
     });
 
     test('renders label correctly', () => {

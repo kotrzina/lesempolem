@@ -11,11 +11,11 @@ describe('SelectFormField', () => {
             {value: 'f', label: 'Female'},
         ],
         enabled: true,
-        onChange: jest.fn(),
+        onChange: vi.fn(),
     };
 
     beforeEach(() => {
-        jest.clearAllMocks();
+        vi.clearAllMocks();
     });
 
     test('renders label correctly', () => {

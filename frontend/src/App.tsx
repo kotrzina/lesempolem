@@ -15,7 +15,7 @@ import {ResultList} from "./pages/ResultList/ResultList";
 import {Rules} from "./pages/Rules/Rules";
 import {HomepagePage} from "./pages/Homepage/Homepage";
 import React from "react";
-import Address from "./Address";
+import {Address} from "./Address";
 
 export default function App() {
 

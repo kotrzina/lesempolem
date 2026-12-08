@@ -2,7 +2,7 @@ import {Race} from "../Results";
 
 function showCategories(race: Race): boolean {
     if (race.results.length > 0) {
-        if (isSet(race.results[0].category)) {
+        if (isSet(race.results[0]?.category)) {
             return true
         }
     }
@@ -12,7 +12,7 @@ function showCategories(race: Race): boolean {
 
 function showCategoryPlaces(race: Race): boolean {
     if (race.results.length > 0) {
-        if (isSet(race.results[0].category_place)) {
+        if (isSet(race.results[0]?.category_place)) {
             return true
         }
     }
@@ -22,7 +22,7 @@ function showCategoryPlaces(race: Race): boolean {
 
 function showClub(race: Race): boolean {
     if (race.results.length > 0) {
-        if (isSet(race.results[0].club)) {
+        if (isSet(race.results[0]?.club)) {
             return true
         }
     }

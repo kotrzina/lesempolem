@@ -35,32 +35,32 @@ describe('fetchRegisteredRacers', () => {
     ];
 
     beforeEach(() => {
-        global.fetch = jest.fn();
+        globalThis.fetch = vi.fn();
     });
 
     afterEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
     });
 
     test('fetches and maps racers correctly', async () => {
-        (global.fetch as jest.Mock).mockResolvedValue({
+        vi.mocked(globalThis.fetch).mockResolvedValue({
             status: 200,
             json: async () => mockRacers,
-        });
+        } as Response);
 
         const racers = await fetchRegisteredRacers();
 
         expect(racers).toHaveLength(1);
-        expect(racers[0].firstname).toBe('Jan');
-        expect(racers[0].lastname).toBe('Novák');
-        expect(racers[0].gender).toBe('m');
-        expect(racers[0].race).toBe('42km');
+        expect(racers[0]?.firstname).toBe('Jan');
+        expect(racers[0]?.lastname).toBe('Novák');
+        expect(racers[0]?.gender).toBe('m');
+        expect(racers[0]?.race).toBe('42km');
     });
 
     test('throws error on non-200 status', async () => {
-        (global.fetch as jest.Mock).mockResolvedValue({
+        vi.mocked(globalThis.fetch).mockResolvedValue({
             status: 500,
-        });
+        } as Response);
 
         await expect(fetchRegisteredRacers()).rejects.toThrow('API ERROR');
     });
@@ -68,13 +68,13 @@ describe('fetchRegisteredRacers', () => {
     test('throws error on invalid gender', async () => {
         const invalidRacers = [{
             ...mockRacers[0],
-            payload: {...mockRacers[0].payload, gender: 'x'}
+            payload: {...mockRacers[0]!.payload, gender: 'x'}
         }];
 
-        (global.fetch as jest.Mock).mockResolvedValue({
+        vi.mocked(globalThis.fetch).mockResolvedValue({
             status: 200,
             json: async () => invalidRacers,
-        });
+        } as Response);
 
         await expect(fetchRegisteredRacers()).rejects.toThrow('unknown gender type');
     });
@@ -92,21 +92,21 @@ describe('registerRacer', () => {
     };
 
     beforeEach(() => {
-        global.fetch = jest.fn();
+        globalThis.fetch = vi.fn();
     });
 
     afterEach(() => {
-        jest.resetAllMocks();
+        vi.resetAllMocks();
     });
 
     test('registers racer successfully', async () => {
-        (global.fetch as jest.Mock).mockResolvedValue({
+        vi.mocked(globalThis.fetch).mockResolvedValue({
             status: 204,
-        });
+        } as Response);
 
         await expect(registerRacer(mockRacer)).resolves.toBeUndefined();
 
-        expect(global.fetch).toHaveBeenCalledWith(
+        expect(globalThis.fetch).toHaveBeenCalledWith(
             expect.any(String),
             expect.objectContaining({
                 method: 'PUT',
@@ -116,22 +116,22 @@ describe('registerRacer', () => {
     });
 
     test('throws error on non-204 status', async () => {
-        (global.fetch as jest.Mock).mockResolvedValue({
+        vi.mocked(globalThis.fetch).mockResolvedValue({
             status: 400,
-        });
+        } as Response);
 
         await expect(registerRacer(mockRacer)).rejects.toThrow('API ERROR');
     });
 
     test('sends correctly formatted date', async () => {
-        (global.fetch as jest.Mock).mockResolvedValue({
+        vi.mocked(globalThis.fetch).mockResolvedValue({
             status: 204,
-        });
+        } as Response);
 
         await registerRacer(mockRacer);
 
-        const callArgs = (global.fetch as jest.Mock).mock.calls[0][1];
-        const body = JSON.parse(callArgs.body);
+        const callArgs = vi.mocked(globalThis.fetch).mock.calls[0]?.[1];
+        const body = JSON.parse(callArgs?.body as string);
         expect(body.born).toBe('1995/03/10');
     });
 });

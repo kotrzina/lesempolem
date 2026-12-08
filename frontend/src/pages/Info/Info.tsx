@@ -2,7 +2,7 @@ import {Button, Col, Row} from "react-bootstrap";
 import {CategoryTable} from "./CategoryTable/CategoryTable";
 import {List} from "./List/List";
 import {useNavigate} from "react-router-dom";
-import Address from "../../Address";
+import {Address} from "../../Address";
 import './Info.css'
 import {StartingFee} from "./StartingFee/StartingFee";
 import {useDocumentTitle} from "../../hooks/useDocumentTitle";

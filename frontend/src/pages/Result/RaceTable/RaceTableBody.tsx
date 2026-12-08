@@ -41,9 +41,9 @@ export const RaceTableBody: FC<Props> = (props: Props) => {
                     cols.push("") // diff
                 }
             } else {
-                cols.push(result.laps[0].time)
+                cols.push(result.laps[0]?.time ?? "")
                 if (!discipline) {
-                    cols.push(result.laps[0].diff)
+                    cols.push(result.laps[0]?.diff ?? "")
                 }
             }
         } else {
