@@ -2,7 +2,9 @@ import {Button, Col, Row} from "react-bootstrap";
 import {CategoryTable} from "./CategoryTable/CategoryTable";
 import {List} from "./List/List";
 import {useNavigate} from "react-router-dom";
-import {Address} from "../../Address";
+import {routes} from "../../routes";
+import {edition} from "../../config/edition";
+import {formatRaceDate} from "../../utils/date";
 import './Info.css'
 import {StartingFee} from "./StartingFee/StartingFee";
 import {useDocumentTitle} from "../../hooks/useDocumentTitle";
@@ -12,7 +14,7 @@ import {renderToString} from "react-dom/server";
 
 const rules = [
     "Název: LESEMPOLEM",
-    "Datum: 16. 5. 2026",
+    `Datum: ${formatRaceDate(edition.raceDate, 'short')}`,
     "Čas startu: 07:00 a 11:00",
     "Prezence min. 15 minut před startem závodu",
     "Místo startu: Víceúčelová budova kulturního domu ve Veselici",
@@ -79,13 +81,13 @@ export const Info: FC = () => {
 
     const navigate = useNavigate();
 
-    function goto(add: Address) {
+    function goto(add: string) {
         navigate(add)
     }
 
     function getRaceTrack(): string {
         return renderToString(
-            <a onClick={() => goto(Address.track)} className={'text-success'}>
+            <a onClick={() => goto(routes.track)} className={'text-success'}>
                 Detailní informace o trati včetně videa
             </a>
         )
@@ -118,7 +120,7 @@ export const Info: FC = () => {
 
                     <List header={'Popis tratě'} items={[...track, getRaceTrack()]}/>
                     <Button
-                        onClick={() => goto(Address.registration)}
+                        onClick={() => goto(routes.registration)}
                         id={'registration-button'}
                         variant={'success'}
                     >

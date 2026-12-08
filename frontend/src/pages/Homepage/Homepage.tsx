@@ -1,23 +1,28 @@
 import {Button, Col, Row} from "react-bootstrap";
-import {useNavigate} from "react-router-dom";
+import {Link} from "react-router-dom";
 import './Homepage.css';
-import {Address} from "../../Address";
+import {resultsPath, routes} from "../../routes";
 import {useDocumentTitle} from "../../hooks/useDocumentTitle";
 import {FC} from "react";
-
-const photoAlbums: { author: string; url: string }[] = [
-    {author: 'Dan Orálek', url: 'https://www.rajce.idnes.cz/dao/album/lesempolem-2026'},
-];
+import {edition} from "../../config/edition";
+import {formatRaceDate} from "../../utils/date";
 
 export const HomepagePage: FC = () => {
 
     useDocumentTitle('Běžecké závody ve Veselici')
 
-    const navigate = useNavigate();
+    const date = formatRaceDate(edition.raceDate, 'short')
+    const preRace = edition.phase === 'pre-race'
 
-    function handleClickbait() {
-        navigate(Address.resultsPlaceholder.replace(':year', '2026'))
-    }
+    // pre-race promotes the registration, post-race the results of the edition that just finished.
+    const primary = preRace
+        ? {to: routes.registration, mobileLabel: `Registrace ${date}`, bigLabel: 'REGISTRACE'}
+        : {to: resultsPath(String(edition.year)), mobileLabel: `Výsledky ${date}`, bigLabel: 'VÝSLEDKY'}
+
+    // In pre-race the results of the last finished edition are a secondary link.
+    const previousResults = preRace
+        ? {to: resultsPath(edition.previousResultsSlug), label: `Výsledky ${edition.previousResultsSlug}`}
+        : null
 
     return (
         <>
@@ -48,13 +53,15 @@ export const HomepagePage: FC = () => {
                 </Col>
                 <Col xs={12}>
                     <div className={'d-flex flex-wrap gap-2 mb-3'}>
-                        <Button
-                            variant={'success'}
-                            size={"lg"}
-                            onClick={() => handleClickbait()}>
-                            Výsledky 16. 5. 2026
-                        </Button>
-                        {photoAlbums.map((album) => (
+                        <Link to={primary.to} className={'btn btn-success btn-lg'}>
+                            {primary.mobileLabel}
+                        </Link>
+                        {previousResults && (
+                            <Link to={previousResults.to} className={'btn btn-success btn-lg'}>
+                                {previousResults.label}
+                            </Link>
+                        )}
+                        {edition.photoAlbums.map((album) => (
                             <Button
                                 key={album.url}
                                 variant={'success'}
@@ -70,11 +77,17 @@ export const HomepagePage: FC = () => {
             </Row>
 
             <Row id={'bb'} className={'d-none d-sm-none d-md-none d-lg-block'}>
-                <Button variant={"success"} size={'lg'} className={'btn-big mb-3'} onClick={() => handleClickbait()}>
-                    VÝSLEDKY<br/>
-                    16. 5. 2026
-                </Button>
-                {photoAlbums.map((album) => (
+                {/* Internal links styled as Bootstrap buttons (react-bootstrap's `as={Link}` does not type-check). */}
+                <Link to={primary.to} className={'btn btn-success btn-lg btn-big mb-3'}>
+                    {primary.bigLabel}<br/>
+                    {date}
+                </Link>
+                {previousResults && (
+                    <Link to={previousResults.to} className={'photo-link'}>
+                        {previousResults.label} →
+                    </Link>
+                )}
+                {edition.photoAlbums.map((album) => (
                     <a
                         key={album.url}
                         href={album.url}

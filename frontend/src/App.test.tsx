@@ -24,4 +24,23 @@ describe('App routing', () => {
         expect(screen.getByRole('heading', {level: 1, name: 'Podmínky registrace'})).toBeInTheDocument();
         expect(screen.queryByText('Stránka nenalezena')).not.toBeInTheDocument();
     });
+
+    test('results page of a known edition is generated from the manifest', async () => {
+        render(
+            <MemoryRouter initialEntries={['/vysledky-2024-borak.html']}>
+                <App/>
+            </MemoryRouter>
+        );
+        expect(await screen.findByRole('heading', {level: 1, name: 'Výsledky závodu Borák za tvarůžkem v roce 2024'}))
+            .toBeInTheDocument();
+    });
+
+    test('results URL of an unknown year renders the 404 page', async () => {
+        render(
+            <MemoryRouter initialEntries={['/vysledky-2020.html']}>
+                <App/>
+            </MemoryRouter>
+        );
+        expect(await screen.findByRole('heading', {level: 1, name: 'Stránka nenalezena'})).toBeInTheDocument();
+    });
 });

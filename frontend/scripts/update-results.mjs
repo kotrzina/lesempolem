@@ -8,7 +8,7 @@
 //
 // Run it once on a freshly exported file, from the frontend/ directory:
 //
-//     node scripts/update-results.mjs src/pages/Result/results/2025.json
+//     node scripts/update-results.mjs src/data/results/2025.json
 //
 // Running it twice on the same file breaks the diffs (an already converted "+ 12m 5s" no longer parses
 // as a time and becomes "+ "), so commit the original export first and check `git diff` afterwards.

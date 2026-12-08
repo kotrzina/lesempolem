@@ -15,16 +15,12 @@ import {ResultList} from "./pages/ResultList/ResultList";
 import {Rules} from "./pages/Rules/Rules";
 import {HomepagePage} from "./pages/Homepage/Homepage";
 import {NotFound} from "./components/NotFound/NotFound";
-import {Address} from "./Address";
+import {routes, resultsPath} from "./routes";
+import {resultsEditions} from "./data/results";
 
 export default function App() {
 
     const registrationEnabled = false
-
-    // Newest first (order of the buttons on the results page).
-    const results: string[] = [
-        "2026", "2025", "2024-borak", "2024", "2023", "2022", "2021", "2019", "2018", "2017", "2016", "2015", "2014", "2013"
-    ]
 
     return (
         <div id={'app'}>
@@ -33,24 +29,24 @@ export default function App() {
                 <div className="content">
                     <Container>
                         <Routes>
-                            <Route path={Address.registration}
+                            <Route path={routes.registration}
                                    element={<Registration enabled={registrationEnabled}/>}/>
-                            <Route path={Address.info} element={<Info/>}/>
-                            <Route path={Address.video} element={<Video/>}/>
-                            <Route path={Address.track} element={<Track/>}/>
-                            <Route path={Address.contacts} element={<Contact/>}/>
-                            <Route path={Address.results} element={<ResultList years={results}/>}/>
-                            <Route path={Address.rules} element={<Rules/>}/>
-                            <Route path="/" element={<HomepagePage/>}/>
-                            {results.map((year) => {
-                                return (
-                                    <Route
-                                        key={year}
-                                        path={Address.resultsPlaceholder.replace(':year', year)}
-                                        element={<Results year={year.toString()}/>}
-                                    />
-                                )
-                            })}
+                            <Route path={routes.info} element={<Info/>}/>
+                            <Route path={routes.video} element={<Video/>}/>
+                            <Route path={routes.track} element={<Track/>}/>
+                            <Route path={routes.contacts} element={<Contact/>}/>
+                            <Route path={routes.results} element={<ResultList/>}/>
+                            <Route path={routes.rules} element={<Rules/>}/>
+                            <Route path={routes.homepage} element={<HomepagePage/>}/>
+                            {/* One explicit path per edition: React Router does not support a param
+                                inside a segment (`/vysledky-:slug.html`). Unknown slugs hit the 404 route. */}
+                            {resultsEditions.map((edition) => (
+                                <Route
+                                    key={edition.slug}
+                                    path={resultsPath(edition.slug)}
+                                    element={<Results edition={edition}/>}
+                                />
+                            ))}
                             <Route path="*" element={<NotFound/>}/>
                         </Routes>
                     </Container>

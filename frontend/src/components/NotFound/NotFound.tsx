@@ -1,7 +1,7 @@
 import {FC} from "react";
 import {Col, Row} from "react-bootstrap";
 import {Link} from "react-router-dom";
-import {Address} from "../../Address";
+import {routes} from "../../routes";
 import {useDocumentTitle} from "../../hooks/useDocumentTitle";
 
 /** Catch-all page for URLs that match no route. */
@@ -14,7 +14,7 @@ export const NotFound: FC = () => {
             <Col md={12}>
                 <h1>Stránka nenalezena</h1>
                 <p>Tahle stránka neexistuje.</p>
-                <p><Link to={Address.homepage} className={'text-success'}>Zpět na úvodní stránku</Link></p>
+                <p><Link to={routes.homepage} className={'text-success'}>Zpět na úvodní stránku</Link></p>
             </Col>
         </Row>
     );

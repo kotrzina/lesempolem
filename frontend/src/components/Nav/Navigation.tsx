@@ -2,7 +2,7 @@ import {FC, useState} from "react";
 import {Navbar, Nav, Container} from "react-bootstrap";
 import {NavLink} from "react-router-dom";
 import './Navigation.css';
-import {Address} from '../../Address';
+import {routes} from '../../routes';
 
 export const NavBar: FC = () => {
 
@@ -19,13 +19,13 @@ export const NavBar: FC = () => {
                     <Navbar.Toggle aria-controls="basic-navbar-nav" onClick={() => setExpanded(!expanded)}/>
                     <Navbar.Collapse id="basic-navbar-nav">
                         <Nav className="me-auto">
-                            <NavItem clicked={collapseNav} url={Address.homepage} title={'Lesempolem'}/>
-                            <NavItem clicked={collapseNav} url={Address.registration} title={'Registrace'}/>
-                            <NavItem clicked={collapseNav} url={Address.info} title={'Informace'}/>
-                            <NavItem clicked={collapseNav} url={Address.results} title={'Výsledky'}/>
-                            <NavItem clicked={collapseNav} url={Address.video} title={'Video'}/>
-                            <NavItem clicked={collapseNav} url={Address.track} title={'Trať'}/>
-                            <NavItem clicked={collapseNav} url={Address.contacts} title={'Kontakty'}/>
+                            <NavItem clicked={collapseNav} url={routes.homepage} title={'Lesempolem'}/>
+                            <NavItem clicked={collapseNav} url={routes.registration} title={'Registrace'}/>
+                            <NavItem clicked={collapseNav} url={routes.info} title={'Informace'}/>
+                            <NavItem clicked={collapseNav} url={routes.results} title={'Výsledky'}/>
+                            <NavItem clicked={collapseNav} url={routes.video} title={'Video'}/>
+                            <NavItem clicked={collapseNav} url={routes.track} title={'Trať'}/>
+                            <NavItem clicked={collapseNav} url={routes.contacts} title={'Kontakty'}/>
                         </Nav>
                     </Navbar.Collapse>
                 </Container>
