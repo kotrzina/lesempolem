@@ -6,25 +6,21 @@ describe('GenderIcon', () => {
         render(<GenderIcon gender="f"/>);
         const icon = screen.getByTestId('gender-icon');
         expect(icon).toBeInTheDocument();
-        expect(icon).toHaveAttribute('alt', 'f');
+        expect(icon).toHaveAttribute('alt', 'Žena');
+        expect(icon.getAttribute('src')).toBeTruthy();
     });
 
     test('renders male icon with correct alt text', () => {
         render(<GenderIcon gender="m"/>);
         const icon = screen.getByTestId('gender-icon');
         expect(icon).toBeInTheDocument();
-        expect(icon).toHaveAttribute('alt', 'm');
+        expect(icon).toHaveAttribute('alt', 'Muž');
+        expect(icon.getAttribute('src')).toBeTruthy();
     });
 
-    test('renders with unknown gender', () => {
-        render(<GenderIcon gender="unknown"/>);
-        const icon = screen.getByTestId('gender-icon');
-        expect(icon).toBeInTheDocument();
-        expect(icon).toHaveAttribute('alt', 'unknown');
-    });
-
-    test('renders with data-testid attribute', () => {
-        render(<GenderIcon gender="m"/>);
-        expect(screen.getByTestId('gender-icon')).toBeInTheDocument();
+    test('renders nothing for an unknown gender', () => {
+        const {container} = render(<GenderIcon gender="unknown"/>);
+        expect(screen.queryByTestId('gender-icon')).not.toBeInTheDocument();
+        expect(container).toBeEmptyDOMElement();
     });
 });

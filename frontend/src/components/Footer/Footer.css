@@ -18,15 +18,15 @@
     text-align: center;
 }
 
-#sponsors a {
+#sponsors .sponsor {
     margin: 0 38px;
 }
 
-#sponsors a img {
+#sponsors .sponsor img {
     margin-bottom: 20px;
 }
 
-#sponsors a img[alt^="Lesy"] {
+#sponsors .sponsor img[alt^="Lesy"] {
     max-height: 80px;
     width: auto;
     vertical-align: middle;

@@ -31,17 +31,6 @@ export const CategoryTable: FC<Props> = (props: Props) => {
     return (
         <Table id="categories">
             <thead>
-            {props.registration.timetable.map((reg, regIdx) => {
-                return (
-                    <tr key={regIdx}>
-                        <td colSpan={2}>Prezence</td>
-                        <td colSpan={3}>{reg.day}&nbsp;{reg.from}&nbsp;-&nbsp;{reg.to}</td>
-                    </tr>
-                )
-            })}
-            <tr>
-                <td colSpan={5}>{props.registration.note}</td>
-            </tr>
             <tr>
                 <th>#</th>
                 <th>Kategorie</th>
@@ -68,6 +57,17 @@ export const CategoryTable: FC<Props> = (props: Props) => {
                     </React.Fragment>
                 )
             })}
+            {props.registration.timetable.map((reg, regIdx) => {
+                return (
+                    <tr key={'registration-' + regIdx}>
+                        <td colSpan={2}>Prezence</td>
+                        <td colSpan={3}>{reg.day}&nbsp;{reg.from}&nbsp;-&nbsp;{reg.to}</td>
+                    </tr>
+                )
+            })}
+            <tr>
+                <td colSpan={5}>{props.registration.note}</td>
+            </tr>
             </tbody>
         </Table>
     );

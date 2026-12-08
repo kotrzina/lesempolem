@@ -1,64 +1,71 @@
-import {FC, useState} from "react";
-import {Col, FormControl, Image, InputGroup} from "react-bootstrap";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faEnvelope, faPhone } from '@fortawesome/free-solid-svg-icons'
+import {FC, ReactNode, useEffect, useRef, useState} from "react";
+import {Button, Col, Image, InputGroup} from "react-bootstrap";
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome'
+import {faCopy, faEnvelope, faPhone} from '@fortawesome/free-solid-svg-icons'
 
 type PersonProps = {
     name: string;
     photoPath: string;
-    description: string | React.ReactNode
+    description: string | ReactNode
     email: string;
+    /** Czech phone number as displayed, e.g. "777 250 164". */
     phone: string;
 }
 
+/** How long the "Zkopírováno!" feedback stays visible. */
+const COPIED_FEEDBACK_MS = 2000
+
+type ContactField = 'email' | 'phone'
+
 export const Person: FC<PersonProps> = (props: PersonProps) => {
 
-    const [inputEmail, setInputEmail] = useState<string>(props.email)
-    const [inputPhone, setInputPhone] = useState<string>(props.phone)
+    const [copied, setCopied] = useState<ContactField | null>(null)
+    const timeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
-    function copyEmail() {
-        navigator.clipboard.writeText(props.email).then(() => {
-            setInputEmail("Zkopirováno!")
-            setTimeout(() => {
-                setInputEmail(props.email)
-            }, 2000)
-        })
-    }
+    // Do not fire the feedback reset after the card is gone.
+    useEffect(() => () => clearTimeout(timeout.current), [])
 
-    function copyPhone() {
-        // remove spaces from phone number
-        const phoneCopy = props.phone.replaceAll(' ', '')
-        navigator.clipboard.writeText(phoneCopy).then(() => {
-            setInputPhone("Zkopirováno!")
-            setTimeout(() => {
-                setInputPhone(props.phone)
-            }, 2000)
-        })
+    const phoneDigits = props.phone.replaceAll(' ', '')
+
+    function copy(field: ContactField, value: string) {
+        navigator.clipboard.writeText(value).then(() => {
+            setCopied(field)
+            clearTimeout(timeout.current)
+            timeout.current = setTimeout(() => setCopied(null), COPIED_FEEDBACK_MS)
+        }).catch((err: unknown) => console.error(err))
     }
 
     return (
         <Col lg={3} md={6} sm={12}>
             <div className="thumbnail">
-                <Image className={'userImage'} roundedCircle src={props.photoPath} alt="Fotka Jiřího Skotáka"/>
+                <Image className={'userImage'} roundedCircle src={props.photoPath} alt={`Fotka – ${props.name}`}/>
                 <div className="caption">
                     <h3>{props.name}</h3>
                     <p>{props.description}</p>
                     <div>
-                        <InputGroup onClick={() => copyEmail()}>
+                        <InputGroup>
                             <InputGroup.Text>
-                                <FontAwesomeIcon
-                                    icon={faEnvelope}
-                                />
+                                <FontAwesomeIcon icon={faEnvelope}/>
                             </InputGroup.Text>
-                            <FormControl value={inputEmail} readOnly={true}/>
+                            <a className={'form-control text-truncate'} href={`mailto:${props.email}`} aria-live={'polite'}>
+                                {copied === 'email' ? 'Zkopírováno!' : props.email}
+                            </a>
+                            <Button variant="outline-secondary" aria-label="Zkopírovat e-mail"
+                                    onClick={() => copy('email', props.email)}>
+                                <FontAwesomeIcon icon={faCopy}/>
+                            </Button>
                         </InputGroup>
-                        <InputGroup onClick={() => copyPhone()}>
+                        <InputGroup>
                             <InputGroup.Text>
-                                <FontAwesomeIcon
-                                    icon={faPhone}
-                                />
+                                <FontAwesomeIcon icon={faPhone}/>
                             </InputGroup.Text>
-                            <FormControl value={inputPhone} readOnly={true}/>
+                            <a className={'form-control text-truncate'} href={`tel:+420${phoneDigits}`} aria-live={'polite'}>
+                                {copied === 'phone' ? 'Zkopírováno!' : props.phone}
+                            </a>
+                            <Button variant="outline-secondary" aria-label="Zkopírovat telefon"
+                                    onClick={() => copy('phone', phoneDigits)}>
+                                <FontAwesomeIcon icon={faCopy}/>
+                            </Button>
                         </InputGroup>
                     </div>
                 </div>

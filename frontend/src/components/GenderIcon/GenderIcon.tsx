@@ -6,19 +6,19 @@ type Props = {
     gender: string | 'm' | 'f';
 };
 
-export const GenderIcon: FC<Props> = (props: Props) => {
-    function getImageSource(): string {
-        if (props.gender === 'f') {
-            return femaleIcon
-        }
-        if (props.gender === 'm') {
-            return maleIcon
-        }
+const icons: Record<string, {src: string; alt: string}> = {
+    m: {src: maleIcon, alt: 'Muž'},
+    f: {src: femaleIcon, alt: 'Žena'},
+};
 
-        return ''
+/** Male / female icon; renders nothing for an unknown gender. */
+export const GenderIcon: FC<Props> = (props: Props) => {
+    const icon = icons[props.gender]
+    if (!icon) {
+        return null
     }
 
     return (
-        <img data-testid={'gender-icon'} src={getImageSource()} alt={props.gender}/>
+        <img data-testid={'gender-icon'} src={icon.src} alt={icon.alt}/>
     )
 };
