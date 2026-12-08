@@ -51,10 +51,16 @@ a:hover {
     border: 3px #000 solid;
 }
 
-#app div.content {
+#app main.content {
     margin-top: 20px
 }
 
 #app form div {
     margin-bottom: 14px;
+}
+
+/* Bootstrap's .text-success (#198754) has a 4.4:1 contrast on the page background (#f0fffd), below WCAG AA 4.5:1.
+   Links use the next darker Bootstrap green. */
+#app a.text-success {
+    color: #146c43 !important;
 }

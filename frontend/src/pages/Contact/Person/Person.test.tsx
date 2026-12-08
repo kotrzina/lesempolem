@@ -23,6 +23,11 @@ describe('Person', () => {
         vi.restoreAllMocks();
     });
 
+    test('the name is a level 2 heading (directly under the page h1)', () => {
+        render(<Person {...props}/>);
+        expect(screen.getByRole('heading', {level: 2, name: 'Jirka Skoták'})).toBeInTheDocument();
+    });
+
     test('photo alt names the person', () => {
         render(<Person {...props}/>);
         expect(screen.getByAltText('Fotka – Jirka Skoták')).toBeInTheDocument();

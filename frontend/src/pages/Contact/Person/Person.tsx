@@ -40,7 +40,8 @@ export const Person: FC<PersonProps> = (props: PersonProps) => {
             <div className="thumbnail">
                 <Image className={'userImage'} roundedCircle src={props.photoPath} alt={`Fotka – ${props.name}`}/>
                 <div className="caption">
-                    <h3>{props.name}</h3>
+                    {/* An h2 (the page has only an h1 above it), styled as before. */}
+                    <h2 className="h3">{props.name}</h2>
                     <p>{props.description}</p>
                     <div>
                         <InputGroup>
