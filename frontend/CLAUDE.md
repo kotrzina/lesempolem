@@ -22,6 +22,7 @@ yarn preview                  # Serve /build on http://localhost:3000
 # Testing
 yarn test                     # Run Vitest tests once
 yarn test:watch               # Vitest in watch mode
+yarn coverage                 # Vitest with v8 coverage (summary + coverage/index.html; ≥ 95 % lines enforced for the registration client + validation)
 yarn test src/pages/Info       # Run a single test file / folder
 yarn cypress                  # Run Cypress e2e tests
 yarn cypress-open             # Open Cypress interactive mode
@@ -45,7 +46,15 @@ This is a React 19 + TypeScript website for the Lesempolem running race event (u
   no spacer components — vertical gaps are Bootstrap spacing utilities (`mb-3`, `pb-4`, …)
 - **`scripts/`** - Node ESM helper scripts, not bundled (`update-results.mjs` post-processes an exported results file,
   `normalize-sn.mjs` turns numeric starting numbers into strings; usage in their headers)
-- **`src/api/backend.ts`** - API client for racer registration (backend URL still hardcoded; Vite env vars are typed in `src/vite-env.d.ts`)
+- **`src/config/env.ts`** - Build-time config from Vite env vars (typed in `src/vite-env.d.ts`, documented in
+  `.env.example`): `backendUrl` (`VITE_BACKEND_URL` without trailing slash, default `https://api.lesempolem.cz`),
+  `turnstileSiteKey` (`VITE_TURNSTILE_SITEKEY`, `''` = widget off)
+- **`src/api/registration.ts`** - Client for the lesempolem-backend public API (`fetchRegistrations`, `registerRacer`,
+  `RegistrationError` with status/code/fields/retryAfterSeconds, `raceLabel`/`raceShortLabel`); contract in
+  lesempolem-backend `docs/design.md` §5. `src/pages/Registration/validation.ts` mirrors the backend field rules
+  (§7.2) on the client (`normalize`, `validate`, `todayIso`)
+- **`src/api/backend.ts`** - Old registration client (hardcoded Cloud Run URL), still used by the registration page
+  until it is switched to `registration.ts`
 - **`src/routes.ts`** - Route paths (`routes` object) + `resultsPath(slug)` → `/vysledky-<slug>.html`
 - **`src/config/edition.ts`** - The current edition: year, race date, homepage phase (`pre-race` promotes registration,
   `post-race` results + photos), previous results slug, photo albums. The **only** place with the year/date — switch

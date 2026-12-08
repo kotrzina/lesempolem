@@ -15,6 +15,7 @@ Copy `.env.example` to `.env.local` to override the environment variables.
 
 ```bash
 yarn run check  # lint (oxlint) + typecheck (tsc -b) + tests (Vitest) + production build
+yarn coverage   # tests with v8 coverage (report in coverage/)
 ```
 
 Use `yarn run check`, not `yarn check`: Yarn Classic has a built-in `check` command that shadows the script.

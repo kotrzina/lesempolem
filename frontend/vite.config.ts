@@ -23,5 +23,17 @@ export default defineConfig({
         globals: true,
         setupFiles: ['./src/test/setup.ts'],
         css: false,
+        // `yarn coverage` (text summary + HTML report in coverage/).
+        coverage: {
+            provider: 'v8',
+            include: ['src/**/*.{ts,tsx}'],
+            exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**', 'src/**/*.d.ts'],
+            reporter: ['text-summary', 'text', 'html'],
+            // The registration client and its validation are pure logic; keep them fully tested.
+            thresholds: {
+                'src/api/registration.ts': {lines: 95},
+                'src/pages/Registration/validation.ts': {lines: 95},
+            },
+        },
     },
 })
