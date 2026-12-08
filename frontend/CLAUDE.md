@@ -9,6 +9,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
+Node version: `.nvmrc` (26.x LTS; `engines.node` is `>=24`). Package manager: Yarn Classic 1.22.22.
+
 ```bash
 # Development
 yarn dev                      # Vite dev server on http://localhost:3000
@@ -55,7 +57,7 @@ Routes defined in `App.tsx` using React Router v7. URLs use Czech names (e.g., `
 
 ### Key Technologies
 
-- React Bootstrap + Bootstrap 5.3.3 for UI
+- React Bootstrap + Bootstrap 5.3.x for UI
 - Leaflet + react-leaflet for maps
 - FontAwesome for icons
 - All components are functional with hooks
