@@ -1,11 +1,11 @@
 import type {ResultsFile} from '../../types/results'
 
 /**
- * Typed view of a loaded results JSON module. Older files do not match `ResultsFile` exactly (e.g. `sn` is a number
- * there), so the inferred JSON type is not assignable and the data is cast as it always was.
+ * Typed view of a loaded results JSON module. The parameter type makes TypeScript check every file's inferred JSON
+ * type against `ResultsFile` at compile time; `results.test.ts` checks the details the types cannot express.
  */
-function asResultsFile(module: {default: unknown}): ResultsFile {
-    return module.default as ResultsFile
+function asResultsFile(module: {default: ResultsFile}): ResultsFile {
+    return module.default
 }
 
 /** One edition with published results. */

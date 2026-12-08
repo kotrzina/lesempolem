@@ -1,21 +1,35 @@
-import {FC} from "react";
+import {FC, useMemo} from "react";
 import {Col, Table} from "react-bootstrap";
-import {Race} from "../../../types/results";
-import {RaceTableHeader} from "./RaceTableHeader";
-import {RaceTableBody} from "./RaceTableBody";
-import {RaceTableTitle} from "./RaceTableTitle";
+import type {Race} from "../../../types/results";
+import {buildColumns, raceHeading} from "./columns";
 
-type RaceProps = {
+type Props = {
     race: Race
 };
 
-export const RaceTable: FC<RaceProps> = (props: RaceProps) => {
+/** Heading and results table of one race; the columns come from `buildColumns`. */
+export const RaceTable: FC<Props> = ({race}) => {
+    const columns = useMemo(() => buildColumns(race), [race])
     return (
         <Col md={12}>
-            <RaceTableTitle title={props.race.title} distance={props.race.distance}/>
+            <h2>{raceHeading(race)}</h2>
             <Table responsive={true}>
-                <RaceTableHeader race={props.race}/>
-                <RaceTableBody race={props.race}/>
+                <thead>
+                <tr>
+                    {columns.map((column) => (
+                        <th key={column.key} className={column.className}>{column.header}</th>
+                    ))}
+                </tr>
+                </thead>
+                <tbody>
+                {race.results.map((result, index) => (
+                    <tr key={result.sn}>
+                        {columns.map((column) => (
+                            <td key={column.key} className={column.className}>{column.cell(result, index)}</td>
+                        ))}
+                    </tr>
+                ))}
+                </tbody>
             </Table>
         </Col>
     )
