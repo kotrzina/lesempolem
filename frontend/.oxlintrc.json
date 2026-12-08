@@ -28,18 +28,54 @@
         ]
       }
     ],
-    "react/exhaustive-deps": "warn",
-    "react/immutability": "warn",
-    "react/set-state-in-effect": "warn",
-    "jsx-a11y/anchor-is-valid": "warn",
-    "jsx-a11y/click-events-have-key-events": "warn",
-    "jsx-a11y/no-static-element-interactions": "warn",
-    "jsx-a11y/iframe-has-title": "warn"
+    "react/exhaustive-deps": "error",
+    "react/immutability": "error",
+    "react/set-state-in-effect": "error",
+    "jsx-a11y/anchor-is-valid": "error",
+    "jsx-a11y/click-events-have-key-events": "error",
+    "jsx-a11y/no-static-element-interactions": "error",
+    "jsx-a11y/iframe-has-title": "error"
   },
   "ignorePatterns": [
     "build/**",
     "coverage/**",
-    "cypress/**",
-    "src/pages/Result/results/*.js"
+    "cypress/**"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "src/pages/Registration/Registration.tsx"
+      ],
+      "rules": {
+        "react/exhaustive-deps": "warn"
+      }
+    },
+    {
+      "files": [
+        "src/pages/Info/Info.tsx"
+      ],
+      "rules": {
+        "jsx-a11y/anchor-is-valid": "warn",
+        "jsx-a11y/click-events-have-key-events": "warn",
+        "jsx-a11y/no-static-element-interactions": "warn"
+      }
+    },
+    {
+      "files": [
+        "src/pages/Info/StartingFee/StartingFee.tsx"
+      ],
+      "rules": {
+        "react/immutability": "warn"
+      }
+    },
+    {
+      "files": [
+        "scripts/**"
+      ],
+      "env": {
+        "browser": false,
+        "node": true
+      }
+    }
   ]
 }
