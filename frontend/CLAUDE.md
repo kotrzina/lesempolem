@@ -41,13 +41,14 @@ This is a React 19 + TypeScript website for the Lesempolem running race event (u
 ### Project Structure
 
 - **`src/pages/`** - Page components matching routes (Homepage, Registration, Results, Info, Contact, etc.)
-- **`src/components/`** - Reusable UI components (Nav, Footer, Break, Photo, GenderIcon, LpDate)
+- **`src/components/`** - Reusable UI components (Nav, Footer, Break, GenderIcon, LpDate, NotFound — the catch-all 404 route)
+- **`scripts/`** - Node ESM helper scripts, not bundled (`update-results.mjs` post-processes an exported results file; usage in its header)
 - **`src/api/backend.ts`** - API client for racer registration (backend URL still hardcoded; Vite env vars are typed in `src/vite-env.d.ts`)
 - **`src/Address.ts`** - Route path definitions (enum)
 
 ### Routing
 
-Routes defined in `App.tsx` using React Router v7. URLs use Czech names (e.g., `/registrace.html`, `/vysledky.html`). Results pages are dynamically generated for each year (`/vysledky-{year}.html`).
+Routes defined in `App.tsx` using React Router v7 (`BrowserRouter` lives in `main.tsx`, so tests render `<App/>` inside a `MemoryRouter`); unknown URLs fall through to the `*` route (`NotFound`). URLs use Czech names (e.g., `/registrace.html`, `/vysledky.html`). Results pages are dynamically generated for each year (`/vysledky-{year}.html`).
 
 ### Data Patterns
 
