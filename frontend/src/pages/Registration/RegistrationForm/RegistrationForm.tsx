@@ -1,260 +1,410 @@
-import {FC, useState} from "react";
+import {FC, ReactNode, useEffect, useReducer, useRef} from "react";
 import {Alert, Button, Col, Form, Row} from "react-bootstrap";
-import {Racer, registerRacer} from "../../../api/backend";
+import {Link} from "react-router-dom";
+import {
+    FieldErrorCode,
+    Gender,
+    raceLabel,
+    RegistrationError,
+    registerRacer,
+} from "../../../api/registration";
+import {turnstileSiteKey} from "../../../config/env";
 import {routes} from "../../../routes";
+import {Turnstile, TurnstileHandle} from "../../../components/Turnstile/Turnstile";
 import {TextFormField} from "../TextFormField/TextFormField";
-import {CheckboxFormField} from "../CheckboxFormField/CheckboxFormField";
 import {SelectFormField} from "../SelectFormField/SelectFormField";
+import {CheckboxFormField} from "../CheckboxFormField/CheckboxFormField";
+import {FormErrors, FormValues, MIN_BORN, normalize, todayIso, validate} from "../validation";
 
-interface Props {
+type Props = {
+    /** Race codes from the API, in API order (the select shows them in this order). */
+    races: string[];
+    /** False while the list is loading, after a load error and when registration is closed. */
     enabled: boolean;
 
-    refreshFn(): void;
+    /** Called after a successful registration (the page re-fetches the list). */
+    onRegistered(): void;
+
+    /** Called when the backend answers 403 `registration_closed` (the page switches to the closed state). */
+    onClosed(): void;
+};
+
+type FormAlert = {
+    variant: "success" | "danger";
+    content: ReactNode;
+};
+
+type State = {
+    values: FormValues;
+    errors: FormErrors;
+    /** Honeypot value; stays '' unless a bot fills the hidden field. */
+    website: string;
+    /** Turnstile token: null = not solved yet, '' = Turnstile off. */
+    token: string | null;
+    sending: boolean;
+    alert: FormAlert | null;
+    /** Bumped on every submit outcome, so the alert gets focus again even when its text did not change. */
+    alertSeq: number;
+};
+
+type Action =
+    | {type: "change"; field: keyof FormValues; value: string | boolean}
+    | {type: "website"; value: string}
+    | {type: "token"; token: string | null}
+    | {type: "invalid"; errors: FormErrors}
+    | {type: "sending"}
+    | {type: "success"; content: ReactNode}
+    | {type: "failure"; content: ReactNode; errors?: FormErrors};
+
+const initialValues: FormValues = {
+    firstName: "",
+    lastName: "",
+    email: "",
+    club: "",
+    born: "",
+    gender: "m",
+    // '' = the first race offered by the API (see `effectiveRace`).
+    race: "",
+    consent: false,
+};
+
+const initialState: State = {
+    values: initialValues,
+    errors: {},
+    website: "",
+    token: null,
+    sending: false,
+    alert: null,
+    alertSeq: 0,
+};
+
+const CHECK_FIELDS = "Zkontroluj prosím označená pole.";
+
+const FIELD_ERROR_TEXTS: Record<FieldErrorCode, string> = {
+    required: "Povinné pole",
+    too_long: "Příliš dlouhé",
+    invalid: "Neplatná hodnota",
+};
+
+const CONSENT_ERROR = "Bez souhlasu s podmínkami se nelze registrovat.";
+
+const GENDER_OPTIONS = [
+    {value: "m", label: "Muž"},
+    {value: "f", label: "Žena"},
+];
+
+function reducer(state: State, action: Action): State {
+    switch (action.type) {
+        case "change": {
+            // Editing a field clears its error; the rest stays until the next submit.
+            const errors = {...state.errors};
+            delete errors[action.field];
+            return {...state, values: {...state.values, [action.field]: action.value}, errors};
+        }
+        case "website":
+            return {...state, website: action.value};
+        case "token":
+            return action.token === state.token ? state : {...state, token: action.token};
+        case "invalid":
+            return {
+                ...state,
+                errors: action.errors,
+                alert: {variant: "danger", content: CHECK_FIELDS},
+                alertSeq: state.alertSeq + 1,
+            };
+        case "sending":
+            return {...state, sending: true, errors: {}};
+        case "success":
+            return {
+                ...initialState,
+                token: state.token,
+                alert: {variant: "success", content: action.content},
+                alertSeq: state.alertSeq + 1,
+            };
+        case "failure":
+            return {
+                ...state,
+                sending: false,
+                errors: action.errors ?? {},
+                alert: {variant: "danger", content: action.content},
+                alertSeq: state.alertSeq + 1,
+            };
+    }
 }
 
-// Labels of the submit button.
-const RegReady = "Provést registraci"
-const RegWorking = "..."
-const RegSuccess = "Zaregistrován!"
-
-interface TextInputState {
-    value: string;
-    error: boolean;
+/** Czech text for a field error; the consent box has its own sentence. */
+function errorText(field: keyof FormValues, errors: FormErrors): string | undefined {
+    const code = errors[field];
+    if (code === undefined) {
+        return undefined;
+    }
+    if (field === "consent") {
+        return CONSENT_ERROR;
+    }
+    return code === "consent" ? CONSENT_ERROR : FIELD_ERROR_TEXTS[code];
 }
 
-interface FlashState {
-    type: "success" | "danger"
-    message: string;
+/** Field errors of a 400 `validation` response, limited to the visible fields. */
+function formErrorsFrom(err: RegistrationError): FormErrors {
+    const errors: FormErrors = {};
+    for (const field of Object.keys(initialValues) as (keyof FormValues)[]) {
+        const code = err.fields[field];
+        if (code !== undefined) {
+            errors[field] = field === "consent" ? "consent" : code;
+        }
+    }
+    return errors;
 }
 
-const defaultTextInputState: TextInputState = {value: '', error: false,};
+/** Alert text for a failed submit (plan §5.3 error mapping). */
+function failureMessage(err: unknown): ReactNode {
+    if (err instanceof RegistrationError) {
+        if (err.status === 400 && err.code === "validation") {
+            return CHECK_FIELDS;
+        }
+        if (err.status === 409 && err.code === "duplicate") {
+            return "Tento závodník už je registrovaný.";
+        }
+        if (err.status === 403 && err.code === "registration_closed") {
+            return "Registrace je uzavřená.";
+        }
+        if (err.status === 403 && err.code === "captcha_failed") {
+            return "Ověření, že nejsi robot, se nepovedlo. Zkus to prosím znovu.";
+        }
+        if (err.status === 503 && err.code === "captcha_unavailable") {
+            return "Ověření, že nejsi robot, je teď nedostupné. Zkus to prosím za chvíli.";
+        }
+        if (err.status === 429) {
+            const minutes = err.retryAfterSeconds === null ? 10 : Math.max(1, Math.ceil(err.retryAfterSeconds / 60));
+            return `Příliš mnoho registrací za krátkou dobu. Zkus to prosím za ${minutes} min.`;
+        }
+    }
+    return (
+        <>
+            Registrace teď nefunguje. Zkus to prosím později nebo nám napiš (
+            <Link to={routes.contacts}>kontakty</Link>).
+        </>
+    );
+}
 
-type genderType = 'm' | 'f'; // male, female
-type raceType = '84km' | '42km' | '14km';
-
+/** Registration form: client validation, Turnstile, submit to lesempolem-backend and the result alert. */
 export const RegistrationForm: FC<Props> = (props) => {
+    const [state, dispatch] = useReducer(reducer, initialState);
+    const turnstileRef = useRef<TurnstileHandle>(null);
+    const alertRef = useRef<HTMLDivElement>(null);
+    const mountedRef = useRef(true);
 
-    const [name, setName] = useState<TextInputState>(defaultTextInputState)
-    const [surname, setSurname] = useState<TextInputState>(defaultTextInputState)
-    const [email, setEmail] = useState<TextInputState>(defaultTextInputState)
-    const [club, setClub] = useState<TextInputState>(defaultTextInputState)
-    const [dob, setDob] = useState<TextInputState>(defaultTextInputState)
-    const [gender, setGender] = useState<genderType>('m')
-    const [race, setRace] = useState<raceType>('84km')
-    const [terms, setTerms] = useState<boolean>(true)
+    useEffect(() => {
+        mountedRef.current = true;
+        return () => {
+            mountedRef.current = false;
+        };
+    }, []);
 
-    // flash message
-    const [flash, setFlash] = useState<FlashState>({message: "", type: "success"})
-
-    // button
-    const [registerText, setRegisterText] = useState<string>(RegReady)
-
-    function onGender(v: string) {
-        if (v === "m" || v === "f") {
-            setGender(v)
+    // Move focus (and with it the viewport) to the alert after every submit outcome.
+    useEffect(() => {
+        if (state.alertSeq > 0) {
+            alertRef.current?.focus();
         }
-    }
+    }, [state.alertSeq]);
 
-    function onRace(v: string) {
-        if (v === "84km" || v === "42km" || v === "14km") {
-            setRace(v)
+    const {values, errors} = state;
+    // The race select shows the first API race until the user picks another one.
+    const effectiveRace = props.races.includes(values.race) ? values.race : (props.races[0] ?? "");
+    const disabled = !props.enabled || state.sending;
+
+    const change = (field: keyof FormValues) => (value: string | boolean) => {
+        dispatch({type: "change", field, value});
+    };
+
+    async function submit() {
+        if (disabled || state.token === null) {
+            return;
         }
-    }
-
-    function resetForm() {
-        setName(defaultTextInputState)
-        setSurname(defaultTextInputState)
-        setEmail(defaultTextInputState)
-        setClub(defaultTextInputState)
-        setDob(defaultTextInputState)
-        setGender('m')
-    }
-
-    function registrationFormSubmitted() {
-        let ok = true;
-        const minStringLength = 1;
-        if (name.value.trim().length < minStringLength) {
-            setName({value: name.value, error: true})
-            ok = false;
+        const normalized = normalize({...values, race: effectiveRace});
+        const clientErrors = validate(normalized, props.races, todayIso());
+        if (Object.keys(clientErrors).length > 0) {
+            dispatch({type: "invalid", errors: clientErrors});
+            return;
         }
 
-        if (surname.value.trim().length < minStringLength) {
-            setSurname({value: surname.value, error: true})
-            ok = false;
-        }
-
-        if (email.value.length < minStringLength) {
-            setEmail({value: email.value, error: true})
-            ok = false;
-        }
-        const validRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
-        if (!email.value.match(validRegex)) {
-            setEmail({value: email.value, error: true})
-            ok = false;
-        }
-
-        if (club.value.trim().length < minStringLength) {
-            setClub({value: club.value, error: true})
-            ok = false;
-        }
-
-        if (isNaN(Date.parse(dob.value))) {
-            setDob({value: dob.value, error: true})
-            ok = false;
-        }
-
-        if (!terms) {
-            ok = false;
-        }
-
-        if (ok) {
-            setRegisterText(RegWorking)
-            const racer: Racer = {
-                firstname: name.value.trim(),
-                lastname: surname.value.trim(),
-                email: email.value.trim(),
-                club: club.value.trim(),
-                born: new Date(dob.value),
-                gender: gender,
-                race: race,
+        dispatch({type: "sending"});
+        try {
+            await registerRacer({
+                firstName: normalized.firstName,
+                lastName: normalized.lastName,
+                email: normalized.email,
+                club: normalized.club,
+                born: normalized.born,
+                gender: normalized.gender as Gender,
+                race: normalized.race,
+                consent: true,
+                turnstileToken: state.token,
+                website: state.website,
+            });
+        } catch (err) {
+            if (!mountedRef.current) {
+                return;
             }
-            registerRacer(racer)
-                .then(() => {
-                        const msg = `🏃🏃🏃 ${racer.firstname} ${racer.lastname} zaregistrován(a). Budeme se těšit!`
-                        setFlash({message: msg, type: "success"})
-                        props.refreshFn() // refresh list of registered racers
-                        setRegisterText(RegSuccess)
-                        setInterval(() => {
-                            setRegisterText(RegReady)
-                        }, 5000)
-                        resetForm()
-                    }
-                )
-                .catch(() => {
-                        const msg = `Zdá se, že registrace nefunguje. Zkus to prosím později.`
-                        setFlash({message: msg, type: "danger"})
-                    }
-                )
-                .finally(() => {
-                    window.scrollTo(0, 0)
-                })
+            const fieldErrors = err instanceof RegistrationError && err.code === "validation"
+                ? formErrorsFrom(err)
+                : undefined;
+            dispatch({type: "failure", content: failureMessage(err), errors: fieldErrors});
+            turnstileRef.current?.reset();
+            if (err instanceof RegistrationError && err.status === 403 && err.code === "registration_closed") {
+                props.onClosed();
+            }
+            return;
         }
+
+        if (!mountedRef.current) {
+            return;
+        }
+        dispatch({
+            type: "success",
+            content: `🏃🏃🏃 ${normalized.firstName} ${normalized.lastName} je zaregistrován(a). Budeme se těšit!`,
+        });
+        turnstileRef.current?.reset();
+        props.onRegistered();
     }
 
     return (
         <Row>
             {/* mb-4 + pb-1 = 28 px gap under the form. */}
-            <Col md={12} className={'mb-4 pb-1'}>
-                <Alert show={!props.enabled} variant={"danger"}>Registrace není možná.</Alert>
+            <Col md={12} className={"mb-4 pb-1"}>
+                {state.alert !== null && (
+                    <Alert variant={state.alert.variant} ref={alertRef} tabIndex={-1}>
+                        <strong>{state.alert.content}</strong>
+                    </Alert>
+                )}
 
-                <Alert show={flash.message !== ""} variant={flash.type}>
-                    <strong>{flash.message}</strong>
-                </Alert>
-
-                <Form>
-
+                <Form
+                    noValidate
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        void submit();
+                    }}
+                >
                     <TextFormField
-                        id={'name'}
-                        value={name.value}
-                        enabled={props.enabled}
-                        type={'text'}
-                        label={'Jméno'}
-                        fieldError={name.error}
-                        placeholder={'Zadej své jméno'}
-                        onChange={(v) => setName({value: v, error: false,})}
+                        id="firstName"
+                        type="text"
+                        label="Jméno"
+                        value={values.firstName}
+                        error={errorText("firstName", errors)}
+                        placeholder="Zadej své jméno"
+                        autoComplete="given-name"
+                        required
+                        disabled={disabled}
+                        onChange={change("firstName")}
                     />
                     <TextFormField
-                        id={'surname'}
-                        value={surname.value}
-                        enabled={props.enabled}
-                        type={'text'}
-                        label={'Příjmení'}
-                        fieldError={surname.error}
-                        placeholder={'Zadej své příjmení'}
-                        onChange={(v) => setSurname({value: v, error: false,})}
+                        id="lastName"
+                        type="text"
+                        label="Příjmení"
+                        value={values.lastName}
+                        error={errorText("lastName", errors)}
+                        placeholder="Zadej své příjmení"
+                        autoComplete="family-name"
+                        required
+                        disabled={disabled}
+                        onChange={change("lastName")}
                     />
                     <TextFormField
-                        id={'email'}
-                        value={email.value}
-                        enabled={props.enabled}
-                        type={'email'}
-                        label={'Email'}
-                        fieldError={email.error}
-                        placeholder={'Kontaktní email'}
-                        onChange={(v) => setEmail({value: v.trim(), error: false,})}
+                        id="email"
+                        type="email"
+                        label="E-mail"
+                        value={values.email}
+                        error={errorText("email", errors)}
+                        placeholder="Kontaktní e-mail"
+                        autoComplete="email"
+                        required
+                        disabled={disabled}
+                        onChange={change("email")}
                     />
                     <TextFormField
-                        id={'club'}
-                        value={club.value}
-                        enabled={props.enabled}
-                        type={'text'}
-                        label={'Klub'}
-                        fieldError={club.error}
-                        placeholder={'Zadejte klub, bydliště nebo cokoliv jiného'}
-                        onChange={(v) => setClub({value: v, error: false,})}
+                        id="club"
+                        type="text"
+                        label="Klub"
+                        value={values.club}
+                        error={errorText("club", errors)}
+                        placeholder="Klub, bydliště nebo cokoliv jiného (nepovinné)"
+                        disabled={disabled}
+                        onChange={change("club")}
                     />
                     <TextFormField
-                        id={'dob'}
-                        value={dob.value}
-                        enabled={props.enabled}
-                        type={'date'}
-                        label={'Datum narození'}
-                        fieldError={dob.error}
-                        placeholder={''}
-                        onChange={(v) => setDob({value: v, error: false,})}
+                        id="born"
+                        type="date"
+                        label="Datum narození"
+                        value={values.born}
+                        error={errorText("born", errors)}
+                        autoComplete="bday"
+                        required
+                        min={MIN_BORN}
+                        max={todayIso()}
+                        disabled={disabled}
+                        onChange={change("born")}
                     />
-
                     <SelectFormField
-                        id={'gender'}
-                        value={gender}
-                        enabled={props.enabled}
-                        label={'Pohlaví:    '}
-                        options={[
-                            {value: 'm', label: 'Muž'},
-                            {value: 'f', label: 'Žena'},
-                        ]}
-                        onChange={onGender}
+                        id="gender"
+                        label="Pohlaví"
+                        value={values.gender}
+                        options={GENDER_OPTIONS}
+                        error={errorText("gender", errors)}
+                        disabled={disabled}
+                        onChange={change("gender")}
                     />
-
                     <SelectFormField
-                        id={'race'}
-                        value={race}
-                        enabled={props.enabled}
-                        label={'Závod:'}
-                        options={[
-                            {value: '84km', label: 'Ultramaraton - 84 km'},
-                            {value: '42km', label: 'Maraton - 42 km'},
-                            {value: '14km', label: 'Kolo - 14 km'},
-                        ]}
-                        onChange={onRace}
+                        id="race"
+                        label="Závod"
+                        value={effectiveRace}
+                        options={props.races.map((race) => ({value: race, label: raceLabel(race)}))}
+                        error={errorText("race", errors)}
+                        disabled={disabled}
+                        onChange={change("race")}
                     />
-
                     <CheckboxFormField
-                        id={'agree'}
+                        id="consent"
                         label={
                             <>
-                                Souhlasím s <a href={routes.rules} target={"_blank"} rel="noreferrer">podmínkami
-                                registrace</a>
-                            </>}
-                        checked={true}
-                        onChange={(v) => setTerms(v)}
+                                Souhlasím s <Link to={routes.rules} target="_blank" rel="noopener noreferrer">
+                                podmínkami registrace</Link>
+                            </>
+                        }
+                        checked={values.consent}
+                        error={errorText("consent", errors)}
+                        required
+                        disabled={disabled}
+                        onChange={change("consent")}
+                    />
+
+                    {/* Honeypot for bots: hidden from people and screen readers, never focused by Tab. */}
+                    <div className="visually-hidden" aria-hidden="true">
+                        <Form.Label htmlFor="website">Web</Form.Label>
+                        <Form.Control
+                            id="website"
+                            name="website"
+                            type="text"
+                            tabIndex={-1}
+                            autoComplete="off"
+                            value={state.website}
+                            onChange={(e) => dispatch({type: "website", value: e.target.value})}
+                        />
+                    </div>
+
+                    <Turnstile
+                        ref={turnstileRef}
+                        siteKey={turnstileSiteKey}
+                        onToken={(token) => dispatch({type: "token", token})}
                     />
 
                     <Button style={{width: "190px", backgroundColor: "#289c4a"}}
-                            disabled={!props.enabled}
-                            size={'lg'}
-                            type="submit"
-                            onClick={e => {
-                                e.preventDefault()
-                                registrationFormSubmitted()
-                            }}>
-                        {registerText}
+                            disabled={disabled || state.token === null}
+                            size={"lg"}
+                            type="submit">
+                        {state.sending ? "Odesílám…" : "Provést registraci"}
                     </Button>
-
                 </Form>
             </Col>
         </Row>
-    )
-}
-
-
+    );
+};

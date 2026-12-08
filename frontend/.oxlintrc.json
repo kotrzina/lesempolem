@@ -44,14 +44,6 @@
   "overrides": [
     {
       "files": [
-        "src/pages/Registration/Registration.tsx"
-      ],
-      "rules": {
-        "react/exhaustive-deps": "warn"
-      }
-    },
-    {
-      "files": [
         "scripts/**"
       ],
       "env": {

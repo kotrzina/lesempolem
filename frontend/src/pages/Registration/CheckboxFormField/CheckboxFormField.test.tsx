@@ -1,11 +1,13 @@
-import {render, screen, fireEvent} from '@testing-library/react';
+import {render, screen} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {CheckboxFormField} from './CheckboxFormField';
 
 describe('CheckboxFormField', () => {
-    const defaultProps = {
-        id: 'test-checkbox',
-        label: 'I agree to terms',
+    const props = {
+        id: 'consent',
+        label: <>Souhlasím s <a href="/podminky.html">podmínkami registrace</a></>,
         checked: false,
+        disabled: false,
         onChange: vi.fn(),
     };
 
@@ -13,52 +15,43 @@ describe('CheckboxFormField', () => {
         vi.clearAllMocks();
     });
 
-    test('renders label correctly', () => {
-        render(<CheckboxFormField {...defaultProps}/>);
-        expect(screen.getByText('I agree to terms')).toBeInTheDocument();
+    test('checkbox is labelled by the label content', () => {
+        render(<CheckboxFormField {...props}/>);
+        expect(screen.getByRole('checkbox', {name: 'Souhlasím s podmínkami registrace'}))
+            .toHaveAttribute('id', 'consent');
+        expect(screen.getByRole('link', {name: 'podmínkami registrace'})).toBeInTheDocument();
     });
 
-    test('renders unchecked by default when checked is false', () => {
-        render(<CheckboxFormField {...defaultProps}/>);
+    test('is controlled by the checked prop', async () => {
+        const {rerender} = render(<CheckboxFormField {...props}/>);
         const checkbox = screen.getByRole('checkbox');
         expect(checkbox).not.toBeChecked();
-    });
 
-    test('renders checked when checked is true', () => {
-        render(<CheckboxFormField {...defaultProps} checked={true}/>);
-        const checkbox = screen.getByRole('checkbox');
-        expect(checkbox).toBeChecked();
-    });
-
-    test('calls onChange when clicked', () => {
-        render(<CheckboxFormField {...defaultProps}/>);
-        const checkbox = screen.getByRole('checkbox');
-        fireEvent.click(checkbox);
-        expect(defaultProps.onChange).toHaveBeenCalledWith(true);
-    });
-
-    test('toggles checked state when clicked', () => {
-        render(<CheckboxFormField {...defaultProps} checked={true}/>);
-        const checkbox = screen.getByRole('checkbox');
-
-        // Initially checked
-        expect(checkbox).toBeChecked();
-
-        // Click to uncheck
-        fireEvent.click(checkbox);
+        await userEvent.click(checkbox);
+        expect(props.onChange).toHaveBeenCalledWith(true);
         expect(checkbox).not.toBeChecked();
-        expect(defaultProps.onChange).toHaveBeenCalledWith(false);
+
+        rerender(<CheckboxFormField {...props} checked/>);
+        expect(checkbox).toBeChecked();
+
+        await userEvent.click(checkbox);
+        expect(props.onChange).toHaveBeenLastCalledWith(false);
     });
 
-    test('renders with React node label', () => {
-        const nodeLabel = <span data-testid="custom-label">Custom <strong>Label</strong></span>;
-        render(<CheckboxFormField {...defaultProps} label={nodeLabel}/>);
-        expect(screen.getByTestId('custom-label')).toBeInTheDocument();
+    test('required and disabled', () => {
+        render(<CheckboxFormField {...props} required disabled/>);
+        const checkbox = screen.getByRole('checkbox');
+        expect(checkbox).toBeRequired();
+        expect(checkbox).toBeDisabled();
     });
 
-    test('shows invalid state when unchecked', () => {
-        const {container} = render(<CheckboxFormField {...defaultProps} checked={false}/>);
-        const checkbox = container.querySelector('.is-invalid');
-        expect(checkbox).toBeInTheDocument();
+    test('no error → valid; an error marks it invalid and shows the text', () => {
+        const {rerender} = render(<CheckboxFormField {...props}/>);
+        expect(screen.getByRole('checkbox')).not.toHaveClass('is-invalid');
+
+        rerender(<CheckboxFormField {...props} error="Bez souhlasu s podmínkami se nelze registrovat."/>);
+        const checkbox = screen.getByRole('checkbox');
+        expect(checkbox).toHaveClass('is-invalid');
+        expect(checkbox).toHaveAccessibleDescription('Bez souhlasu s podmínkami se nelze registrovat.');
     });
 });

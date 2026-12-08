@@ -1,110 +1,97 @@
+// Needs a registration backend with open registration: run the frontend with VITE_BACKEND_URL pointing at a local
+// lesempolem-backend (REGISTRATION_OPEN=true, empty TURNSTILE_SECRET, the frontend origin in ALLOWED_ORIGINS).
+const textFields = ["firstName", "lastName", "email", "club", "born"]
+
 describe('registration tests', () => {
-    it("invalid name", () => {
+    beforeEach(() => {
         cy.visit("/registrace.html")
-        fillValidData()
-
-        cy.get("input#name").clear()
-        submitForm()
-        testInvalid(["name"])
+        cy.get("input#firstName").should("be.enabled")
     })
 
-    it("invalid surname", () => {
-        cy.visit("/registrace.html")
+    it("invalid first name", () => {
         fillValidData()
-
-        cy.get("input#surname").clear()
+        cy.get("input#firstName").clear()
         submitForm()
-        testInvalid(["surname"])
+        testInvalid(["firstName"])
     })
 
-    it("invalid name and surname", () => {
-        cy.visit("/registrace.html")
+    it("invalid last name", () => {
         fillValidData()
-
-        cy.get("input#name").clear()
-        cy.get("input#surname").clear()
+        cy.get("input#lastName").clear()
         submitForm()
-        testInvalid(["name", "surname"])
+        testInvalid(["lastName"])
+    })
+
+    it("invalid first and last name", () => {
+        fillValidData()
+        cy.get("input#firstName").clear()
+        cy.get("input#lastName").clear()
+        submitForm()
+        testInvalid(["firstName", "lastName"])
     })
 
     it("invalid email", () => {
-        cy.visit("/registrace.html")
         fillValidData()
-
-        cy.get("input#email").clear().type("thisisinvalidemailaddress")
+        cy.get("input#email").clear().type("john@doe")
         submitForm()
         testInvalid(["email"])
     })
 
-    it("invalid club", () => {
-        cy.visit("/registrace.html")
+    it("invalid date of birth", () => {
         fillValidData()
-
-        cy.get("input#club").clear()
+        cy.get("input#born").clear()
         submitForm()
-        testInvalid(["club"])
+        testInvalid(["born"])
     })
 
-    it("invalid club", () => {
-        cy.visit("/registrace.html")
+    it("empty fields (spaces); the club is optional", () => {
         fillValidData()
-
-        cy.get("input#dob").clear()
-        submitForm()
-        testInvalid(["dob"])
-    })
-
-    it("empty fields (spaces)", () => {
-        cy.visit("/registrace.html")
-        fillValidData()
-
-        cy.get("input#name").clear().type("    ")
-        cy.get("input#surname").clear().type("    ")
+        cy.get("input#firstName").clear().type("    ")
+        cy.get("input#lastName").clear().type("    ")
         cy.get("input#club").clear().type("    ")
         submitForm()
-        testInvalid(["name", "surname", "club"])
+        testInvalid(["firstName", "lastName"])
     })
 
-    it("Valid registration", () => {
-        cy.visit("/registrace.html")
+    it("consent is required", () => {
+        fillValidData()
+        cy.get("input#consent").uncheck()
+        submitForm()
+        cy.get("input#consent").should("have.class", "is-invalid")
+        cy.contains("Bez souhlasu s podmínkami se nelze registrovat.")
+    })
+
+    it("valid registration", () => {
         fillValidData()
 
-        const name = randomString(10)
-        const surname = randomString(15)
+        const firstName = randomString(10)
+        const lastName = randomString(15)
         const club = randomString(20)
 
-        cy.get("input#name").clear().type(name)
-        cy.get("input#surname").clear().type(surname)
+        cy.get("input#firstName").clear().type(firstName)
+        cy.get("input#lastName").clear().type(lastName)
         cy.get("input#club").clear().type(club)
         submitForm()
-        
-        cy.contains(`${name} ${surname} zaregistrován(a)`)
-        cy.contains(" Budeme se těšit!") // flash message
+
+        cy.contains(`${firstName} ${lastName} je zaregistrován(a). Budeme se těšit!`)
+        cy.contains(".list-group-item", `${firstName} ${lastName}`)
     })
 })
 
 function fillValidData() {
-    cy.get("input#name").type("John")
-    cy.get("input#surname").type("Doe")
+    cy.get("input#firstName").type("John")
+    cy.get("input#lastName").type("Doe")
     cy.get("input#email").type("john@doe.com")
     cy.get("input#club").type("New York City")
-    cy.get("input#dob").type("1978-04-23")
+    cy.get("input#born").type("1978-04-23")
     cy.get("select#gender").select("f")
     cy.get("select#race").select("42km")
+    cy.get("input#consent").check()
 }
 
 function testInvalid(invalidFields) {
-    const fields = ["name", "surname", "email", "club", "dob"]
-    const validFields = fields.filter((f) => {
-        return !invalidFields.includes(f)
-    })
-
-    invalidFields.forEach(f => {
-        cy.get("input#" + f).should("have.class", "is-invalid")
-    })
-
-    validFields.forEach(f => {
-        cy.get("input#" + f).should("not.have.class", "is-invalid")
+    textFields.forEach(f => {
+        cy.get("input#" + f).should(invalidFields.includes(f) ? "have.class" : "not.have.class", "is-invalid")
     })
 }
 
@@ -117,11 +104,9 @@ function submitForm() {
  */
 function randomString(length) {
     let result = '';
-    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    const charactersLength = characters.length;
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
     for (let i = 0; i < length; i++) {
-        result += characters.charAt(Math.floor(Math.random() *
-            charactersLength));
+        result += characters.charAt(Math.floor(Math.random() * characters.length));
     }
     return result;
 }

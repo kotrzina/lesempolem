@@ -59,8 +59,13 @@ This is a React 19 + TypeScript website for the Lesempolem running race event (u
   `RegistrationError` with status/code/fields/retryAfterSeconds, `raceLabel`/`raceShortLabel`); contract in
   lesempolem-backend `docs/design.md` §5. `src/pages/Registration/validation.ts` mirrors the backend field rules
   (§7.2) on the client (`normalize`, `validate`, `todayIso`)
-- **`src/api/backend.ts`** - Old registration client (hardcoded Cloud Run URL), still used by the registration page
-  until it is switched to `registration.ts`
+- **`src/pages/Registration/`** - Registration page: `Registration.tsx` loads `fetchRegistrations` on mount (aborted on
+  unmount) into a `loading | error | ready` state — open/closed comes from the API (`open`), there is no flag in the
+  code; `RegistrationForm` keeps values + errors + Turnstile token + submit status in one `useReducer`, validates on
+  submit (`validation.ts`), posts with `registerRacer` and maps every backend error to a Czech alert (plan
+  `docs/plan-2027.md` §5.3 is the source of the texts); `RegisteredList` shows the list newest first. Field components
+  (`TextFormField`, `SelectFormField`, `CheckboxFormField`) are controlled (`value`/`checked` + `error` text from
+  props). Page tests mock `fetch` and replace `Turnstile` with a `vi.mock` stub
 - **`src/routes.ts`** - Route paths (`routes` object) + `resultsPath(slug)` → `/vysledky-<slug>.html`
 - **`src/config/edition.ts`** - The current edition: year, race date, homepage phase (`pre-race` promotes registration,
   `post-race` results + photos), previous results slug, photo albums. The **only** place with the year/date — switch
@@ -77,7 +82,8 @@ Routes defined in `App.tsx` using React Router v7 (`BrowserRouter` lives in `mai
 
 ### Data Patterns
 
-- **Registration**: Live API calls via `src/api/backend.ts` (PUT to register, GET to fetch registered racers)
+- **Registration**: Live API calls via `src/api/registration.ts` (`GET`/`POST /v1/registrations` of lesempolem-backend;
+  local run: `VITE_BACKEND_URL=http://localhost:8080 yarn dev` against the backend's `make run`)
 - **Race Results**: Static JSON files in `src/data/results/{slug}.json`, loaded lazily via the manifest's `load()` (one chunk per edition)
 - **Event Info**: Typed static data in `src/pages/Info/infoData.tsx` (list items are `ReactNode`, links are JSX —
   no HTML strings / `dangerouslySetInnerHTML`)
