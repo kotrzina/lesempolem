@@ -9,6 +9,15 @@ type Props = {
     years: string[];
 };
 
+/** Human-readable label of a results year slug (button text in the list, heading while loading). */
+export function resultsLabel(year: string): string {
+    if (year === '2024-borak') {
+        return 'Borák 2024'
+    }
+
+    return year
+}
+
 export const ResultList: FC<Props> = (props: Props) => {
 
     useDocumentTitle("Výsledky závodů Lesempolem")
@@ -18,14 +27,6 @@ export const ResultList: FC<Props> = (props: Props) => {
     function goto(year: string): void {
         const address = Address.resultsPlaceholder.replace(':year', year.toString())
         navigate(address)
-    }
-
-    function getRaceTitle(year: string): string {
-        if (year === '2024-borak') {
-            return 'Borák 2024'
-        }
-
-        return year
     }
 
     return (
@@ -44,7 +45,7 @@ export const ResultList: FC<Props> = (props: Props) => {
                             variant={'success'}
                             onClick={() => goto(year)}
                         >
-                            {getRaceTitle(year)}
+                            {resultsLabel(year)}
                         </Button>
                     </Col>
                 ))}
