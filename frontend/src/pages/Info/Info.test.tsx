@@ -32,4 +32,11 @@ describe('Info', () => {
         expect(link).toHaveAttribute('rel', 'noopener noreferrer');
         expect(link.closest('li')).toHaveTextContent('Maraton je zařazen do Okresní běžecké ligy Blansko');
     });
+
+    test('the Propozice list shows the race date of the 2027 edition', () => {
+        renderInfo();
+        // getByText collapses whitespace (including no-break spaces), so compare the raw text content.
+        const item = screen.getAllByRole('listitem').find((li) => li.textContent?.startsWith('Datum:'));
+        expect(item?.textContent).toBe('Datum: 15.\u00a05.\u00a02027');
+    });
 });

@@ -16,4 +16,10 @@ describe('RaceDate', () => {
         expect(container.textContent).toMatch(/\p{L}+/u);
         expect(container.textContent).toContain(String(edition.year));
     });
+
+    test('renders the 2027 race day', () => {
+        const NBSP = '\u00a0';
+        expect(render(<RaceDate format="short"/>).container.textContent).toBe(`15.${NBSP}5.${NBSP}2027`);
+        expect(render(<RaceDate format="long"/>).container.textContent).toBe(`15.${NBSP}května${NBSP}2027`);
+    });
 });

@@ -43,4 +43,22 @@ describe('App routing', () => {
         );
         expect(await screen.findByRole('heading', {level: 1, name: 'Stránka nenalezena'})).toBeInTheDocument();
     });
+
+    test('homepage of the current edition promotes the 2027 registration', () => {
+        const NBSP = '\u00a0';
+        render(
+            <MemoryRouter initialEntries={['/']}>
+                <App/>
+            </MemoryRouter>
+        );
+        // Both layouts are in the DOM (CSS hides one): the mobile button and the big desktop button.
+        expect(screen.getByRole('link', {name: `Registrace 15.${NBSP}5.${NBSP}2027`}))
+            .toHaveAttribute('href', '/registrace.html');
+        expect(screen.getByRole('link', {name: new RegExp(`^REGISTRACE\\s*15.${NBSP}5.${NBSP}2027$`)}))
+            .toHaveAttribute('href', '/registrace.html');
+        for (const link of screen.getAllByRole('link', {name: /^Výsledky 2026/})) {
+            expect(link).toHaveAttribute('href', '/vysledky-2026.html');
+        }
+        expect(screen.getAllByRole('link', {name: /^Výsledky 2026/})).toHaveLength(2);
+    });
 });
