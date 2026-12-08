@@ -5,25 +5,30 @@ import {GenderIcon} from "../../../components/GenderIcon/GenderIcon";
 import './CategoryTable.css'
 
 
-type Props = {
-    registration: {
-        note: string;
-        timetable: {
-            day: string;
-            from: string;
-            to: string;
-        }[],
-    },
+/** Registration (prezence) opening hours shown under the categories. */
+export type RegistrationInfo = {
+    note: string;
+    timetable: {
+        day: string;
+        from: string;
+        to: string;
+    }[];
+};
 
-    races: {
-        "start": string;
-        "name": string;
-        "distance": string;
-        "categories": {
-            "name": string;
-            "gender": string | 'm' | 'f';
-        }[]
-    }[]
+/** One race with its start time, distance and age/gender categories. */
+export type RaceInfo = {
+    start: string;
+    name: string;
+    distance: string;
+    categories: {
+        name: string;
+        gender: string | 'm' | 'f';
+    }[];
+};
+
+type Props = {
+    registration: RegistrationInfo;
+    races: RaceInfo[];
 };
 
 

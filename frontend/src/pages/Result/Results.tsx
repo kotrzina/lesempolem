@@ -5,7 +5,6 @@ import {faCamera} from "@fortawesome/free-solid-svg-icons";
 import {RaceTable} from "./RaceTable/RaceTable";
 import './Results.css'
 import {useDocumentTitle} from "../../hooks/useDocumentTitle";
-import {Break} from "../../components/Break/Break";
 import type {ResultsEdition} from "../../data/results";
 import type {ResultsFile} from "../../types/results";
 
@@ -84,10 +83,9 @@ export const Results: FC<Props> = (props) => {
                 )}
 
                 {loading && (
-                    <Col sm={12} className={'center'}>
-                        <Break size={16}/>
+                    // py-4 + my-3 = 40 px gap above and below the spinner.
+                    <Col sm={12} className={'center py-4 my-3'}>
                         <Spinner animation="border" variant="success"/>
-                        <Break size={16}/>
                     </Col>
                 )}
 

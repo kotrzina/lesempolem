@@ -5,7 +5,6 @@ import {Registered} from "./Registered/Registered";
 import {fetchRegisteredRacers, Racer} from "../../api/backend";
 import './Registration.css'
 import {RaceDate} from "../../components/RaceDate/RaceDate";
-import {Break} from "../../components/Break/Break";
 
 interface Props {
     enabled: boolean
@@ -40,7 +39,8 @@ export const Registration: FC<Props> = (props) => {
     }
 
     return (
-        <>
+        // mb-4 + pb-1 = 28 px gap above the footer.
+        <div className={'mb-4 pb-1'}>
             <h1>Registrace</h1>
 
             <p>
@@ -59,8 +59,7 @@ export const Registration: FC<Props> = (props) => {
 
             {<RegistrationForm enabled={props.enabled} refreshFn={refreshRacers}/>}
             {<Registered loading={loading} racers={racers}/>}
-            <Break size={4}/>
-        </>
+        </div>
     )
 
 }
