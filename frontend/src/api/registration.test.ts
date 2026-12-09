@@ -72,6 +72,22 @@ describe('fetchRegistrations', () => {
         expect(init?.credentials).toBe('omit');
     });
 
+    test('uses the HTTP cache by default', async () => {
+        fetchMock.mockResolvedValue(jsonResponse(200, list));
+
+        await fetchRegistrations();
+
+        expect(fetchMock.mock.calls[0]![1]?.cache).toBeUndefined();
+    });
+
+    test('fresh bypasses the HTTP cache', async () => {
+        fetchMock.mockResolvedValue(jsonResponse(200, list));
+
+        await fetchRegistrations(undefined, {fresh: true});
+
+        expect(fetchMock.mock.calls[0]![1]?.cache).toBe('reload');
+    });
+
     test('200 maps the body', async () => {
         fetchMock.mockResolvedValue(jsonResponse(200, list));
 

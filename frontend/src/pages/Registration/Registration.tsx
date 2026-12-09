@@ -44,12 +44,13 @@ export const Registration: FC = () => {
         }
     }, [])
 
-    // Re-fetches the list after a successful registration; on failure the current list stays.
+    // Re-fetches the list after a successful registration, past the HTTP cache (the list may be cached for 30 s);
+    // on failure the current list stays.
     const refresh = useCallback(() => {
         refreshRef.current?.abort()
         const controller = new AbortController()
         refreshRef.current = controller
-        fetchRegistrations(controller.signal).then(
+        fetchRegistrations(controller.signal, {fresh: true}).then(
             (list) => setPage({status: "ready", list}),
             (err: unknown) => {
                 if (!isAbort(err) && !controller.signal.aborted) {
