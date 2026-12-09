@@ -159,12 +159,24 @@ function toPublicRegistration(item: unknown): PublicRegistration | null {
     return {firstName, lastName, club: typeof club === 'string' ? club : '', gender, race};
 }
 
+/** Options of `fetchRegistrations`. */
+export interface FetchRegistrationsOptions {
+    /**
+     * Bypass the browser HTTP cache (the backend sends `Cache-Control: public, max-age=30`) and store the fresh
+     * response in it. Use it right after a write, so the list includes the change.
+     */
+    fresh?: boolean;
+}
+
 /**
  * Fetches the public registration list (`GET /v1/registrations`). Throws `RegistrationError` on a non-200 response,
  * a malformed body (code `'unknown'`) or a network failure; an aborted request rejects with the fetch `AbortError`.
  */
-export async function fetchRegistrations(signal?: AbortSignal): Promise<RegistrationList> {
-    const res = await send({method: 'GET', signal, credentials: 'omit'});
+export async function fetchRegistrations(
+    signal?: AbortSignal,
+    {fresh = false}: FetchRegistrationsOptions = {},
+): Promise<RegistrationList> {
+    const res = await send({method: 'GET', signal, credentials: 'omit', ...(fresh ? {cache: 'reload'} : {})});
     if (res.status !== 200) {
         throw await errorFromResponse(res);
     }

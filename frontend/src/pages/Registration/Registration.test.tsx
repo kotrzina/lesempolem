@@ -294,6 +294,10 @@ describe('Registration form', () => {
         expect(turnstile.reset).toHaveBeenCalledTimes(1);
         await waitFor(() => expect(screen.getByRole('heading', {name: 'Registrovaní (3):'})).toBeInTheDocument());
         expect(getCalls()).toHaveLength(2);
+        // The initial load may use the HTTP cache (max-age=30); the re-fetch must bypass it, or the new runner
+        // shows up only after the cached list expires.
+        expect(getCalls()[0]![1]?.cache).toBeUndefined();
+        expect(getCalls()[1]![1]?.cache).toBe('reload');
         expect(submitButton()).toHaveTextContent('Provést registraci');
         expect(submitButton()).toBeEnabled();
     });
