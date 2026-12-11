@@ -1,7 +1,7 @@
 /** Menu items in their order, the route they lead to and the page heading. */
 const NAV_ITEMS = [
     {title: 'Registrace', path: '/registrace.html', heading: 'Registrace'},
-    {title: 'Informace', path: '/informace.html', heading: 'Informace pro účastníky'},
+    {title: 'Informace', path: '/informace.html', heading: 'běháme srdcem, nejen nohama'},
     {title: 'Výsledky', path: '/vysledky.html', heading: 'Výsledky závodů Lesempolem'},
     {title: 'Video', path: '/video.html', heading: 'Video - jedno kolo'},
     {title: 'Trať', path: '/trat.html', heading: 'Trať'},

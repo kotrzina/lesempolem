@@ -73,4 +73,18 @@ describe('Homepage', () => {
         expect(desktop.getByRole('link', {name: 'Výsledky 2026 →'})).toHaveAttribute('href', '/vysledky-2026.html');
         expect(desktop.getByRole('link', {name: 'Fotky od Dan Orálek →'})).toHaveAttribute('href', album.url);
     });
+
+    test('the mobile part shows the invitation intro with a link to the Info page', () => {
+        const {container} = renderHomepage({
+            year: 2027, raceDate: '2027-05-15', phase: 'pre-race', previousResultsSlug: '2026', photoAlbums: [album],
+        });
+        const {mobile} = parts(container);
+
+        expect(mobile.getByText(/^Veselice, Moravský kras/).textContent)
+            .toBe(`Veselice, Moravský kras – sobota 15.${NBSP}května${NBSP}2027`);
+        expect(mobile.getByText(/Každý si tak může zvolit míru svého sobotního utrpení/)).toBeInTheDocument();
+        expect(mobile.getByRole('link', {name: 'Víc o závodě, trati a občerstvení'}))
+            .toHaveAttribute('href', '/informace.html');
+    });
 });
+
