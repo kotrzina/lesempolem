@@ -54,6 +54,6 @@ describe('Info', () => {
         expect(screen.getByRole('heading', {level: 2, name: 'Zázemí, parkování a přespání'})).toBeInTheDocument();
         expect(screen.getByText(/Parkovat můžete na parkovištích 200\s+m od prezentace/)).toBeInTheDocument();
         expect(screen.getByText(/přespat v\s+kulturním domě/)).toBeInTheDocument();
-        expect(screen.getByText(/iontového nápoje, soli, Coca-Coly a\s+ovoce/)).toBeInTheDocument();
+        expect(screen.getByText(/vodu, čaj, iontový nápoj, sůl, Coca-Colu a\s+ovoce/)).toBeInTheDocument();
     });
 });
