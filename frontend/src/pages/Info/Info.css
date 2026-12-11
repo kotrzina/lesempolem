@@ -1,7 +1,3 @@
 #registration-button {
     margin-left: 18px;
 }
-/* Keep the invitation text at a readable line length. */
-.info-story {
-    max-width: 50rem;
-}

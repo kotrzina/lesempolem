@@ -23,7 +23,7 @@ export const Info: FC = () => {
     return (
         <>
             <Row>
-                <Col md={12} className={'info-story'}>
+                <Col md={12}>
                     <h1>{storyTitle()}</h1>
                     <p className={'lead'}>{storyWhen()}</p>
                     {storyIntro.map((text) => <p key={text}>{text}</p>)}
