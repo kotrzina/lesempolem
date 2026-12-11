@@ -40,3 +40,14 @@
         margin-top: 1rem;
     }
 }
+
+/* Desktop split 63 / 37 instead of Bootstrap's 8 / 4 (67 / 33): a slightly wider essentials card. */
+@media (min-width: 992px) {
+    .info-story-col {
+        width: 63%;
+    }
+
+    .info-aside-col {
+        width: 37%;
+    }
+}
