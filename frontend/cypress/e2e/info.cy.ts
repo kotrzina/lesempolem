@@ -3,7 +3,7 @@ describe('info page', () => {
         cy.visit('/informace.html')
 
         cy.contains('h1', 'běháme srdcem, nejen nohama').should('be.visible')
-        for (const section of ['Kategorie a harmonogram', 'Propozice', 'Startovné', 'Popis tratě']) {
+        for (const section of ['Kategorie a harmonogram', 'Propozice', 'Startovné']) {
             cy.contains(section).should('be.visible')
         }
         cy.contains('li', 'Datum: 15. 5. 2027').should('be.visible')

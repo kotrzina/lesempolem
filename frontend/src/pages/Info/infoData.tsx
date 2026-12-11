@@ -14,21 +14,16 @@ export const rules: ReactNode[] = [
     "Prezence min. 15 minut před startem závodu",
     "Místo startu: Víceúčelová budova kulturního domu ve Veselici",
     "Pro zařazení do kategorie je rozhodující rok narození.",
+    "Trať: okruh 14\u00a0km, převážně polní a lesní cesty (90\u00a0%), jen 10\u00a0% po asfaltu",
+    <Link key="track-detail" to={routes.track} className={'text-success'}>
+        Detailní informace o trati včetně videa
+    </Link>,
     <span key="obl">
         Maraton je zařazen do{' '}
         <a target="_blank" rel="noopener noreferrer" href="https://www.oblblansko.cz/index.php?page=terminovka">
             Okresní běžecké ligy Blansko
         </a>
     </span>,
-];
-
-/** Items of the "Popis tratě" list. */
-export const track: ReactNode[] = [
-    "Kolo 14 km",
-    "Trať vede převážně po polních a lesních cestách (90 %) a pouze 10 % po asfaltových cestách",
-    <Link key="track-detail" to={routes.track} className={'text-success'}>
-        Detailní informace o trati včetně videa
-    </Link>,
 ];
 
 export const registration: RegistrationInfo = {
