@@ -25,7 +25,7 @@ export const Info: FC = () => {
             {/* Desktop: the invitation (2/3) next to a sticky column with the essentials, so there is no empty space
                 beside the long text. Mobile: everything stacks, the essentials right after the invitation. */}
             <Row>
-                <Col xs={12} lg={8} className={'info-story'}>
+                <Col xs={12} lg={8} className={'info-story info-story-col'}>
                     <h1>{storyTitle()}</h1>
                     <p className={'lead'}>{storyWhen()}</p>
                     {storyIntro.map((text) => <p key={text}>{text}</p>)}
@@ -45,7 +45,7 @@ export const Info: FC = () => {
                     <p className={'small mb-4'}>{forestNote}</p>
                 </Col>
 
-                <Col xs={12} lg={4}>
+                <Col xs={12} lg={4} className={'info-aside-col'}>
                     <aside className={'info-aside mb-4'}>
                         <List header={'Propozice'} items={rules}/>
                         <StartingFee fees={startingFee}/>
