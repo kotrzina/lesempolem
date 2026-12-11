@@ -39,4 +39,21 @@ describe('Info', () => {
         const item = screen.getAllByRole('listitem').find((li) => li.textContent?.startsWith('Datum:'));
         expect(item?.textContent).toBe('Datum: 15.\u00a05.\u00a02027');
     });
+
+    test('shows the invitation with the edition year and date', () => {
+        renderInfo();
+        expect(screen.getByRole('heading', {level: 1}).textContent).toBe('LESEMPOLEM 2027 – běháme srdcem, nejen nohama');
+        // Raw text content: the date uses no-break spaces.
+        expect(screen.getByText(/^Veselice, Moravský kras/).textContent)
+            .toBe('Veselice, Moravský kras – sobota 15.\u00a0května\u00a02027');
+        expect(screen.getByText(/^Tak na viděnou/).textContent).toBe('Tak na viděnou 15.\u00a0května ve Veselici!');
+    });
+
+    test('keeps the practical information: registration desk, parking, overnight stay, refreshments', () => {
+        renderInfo();
+        expect(screen.getByRole('heading', {level: 2, name: 'Zázemí, parkování a přespání'})).toBeInTheDocument();
+        expect(screen.getByText(/Parkovat můžete na parkovištích 200\s+m od prezentace/)).toBeInTheDocument();
+        expect(screen.getByText(/přespat v\s+kulturním domě/)).toBeInTheDocument();
+        expect(screen.getByText(/iontového nápoje, soli, Coca-Coly a\s+ovoce/)).toBeInTheDocument();
+    });
 });

@@ -7,12 +7,16 @@ const MONTHS_GENITIVE = [
     'července', 'srpna', 'září', 'října', 'listopadu', 'prosince',
 ] as const
 
-export type DateFormat = 'short' | 'long'
+/** Czech weekday names, Sunday first (the order of `Date.getUTCDay`). */
+const WEEKDAYS = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'] as const
+
+export type DateFormat = 'short' | 'long' | 'dayMonth' | 'weekday'
 
 /**
- * Formats an ISO date `YYYY-MM-DD` the Czech way: `short` → `18. 5. 2013`, `long` → `18. května 2013`, with
- * no-break spaces. The string is split instead of parsed with `new Date()`, which would read it as UTC midnight and
- * could shift the day in other time zones.
+ * Formats an ISO date `YYYY-MM-DD` the Czech way: `short` → `18. 5. 2013`, `long` → `18. května 2013`,
+ * `dayMonth` → `18. května`, `weekday` → `sobota 18. května 2013`, with no-break spaces inside the date. The string
+ * is split instead of parsed with `new Date()`, which would read it as UTC midnight and could shift the day in other
+ * time zones; the weekday comes from `Date.UTC`, which has no time zone to shift.
  */
 export function formatRaceDate(isoDate: string, format: DateFormat): string {
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate)
@@ -27,5 +31,17 @@ export function formatRaceDate(isoDate: string, format: DateFormat): string {
     const dayNumber = Number(day)
     const monthText = format === 'short' ? String(monthNumber) : MONTHS_GENITIVE[monthNumber - 1]
 
-    return `${dayNumber}.${NBSP}${monthText}${format === 'short' ? '.' : ''}${NBSP}${year}`
+    if (format === 'short') {
+        return `${dayNumber}.${NBSP}${monthText}.${NBSP}${year}`
+    }
+    const dayMonth = `${dayNumber}.${NBSP}${monthText}`
+    if (format === 'dayMonth') {
+        return dayMonth
+    }
+    const long = `${dayMonth}${NBSP}${year}`
+    if (format === 'long') {
+        return long
+    }
+    const weekday = WEEKDAYS[new Date(Date.UTC(Number(year), monthNumber - 1, dayNumber)).getUTCDay()]
+    return `${weekday} ${long}`
 }

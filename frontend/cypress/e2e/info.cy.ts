@@ -2,7 +2,7 @@ describe('info page', () => {
     it('shows the race date and links to the track page', () => {
         cy.visit('/informace.html')
 
-        cy.contains('h1', 'Informace pro účastníky').should('be.visible')
+        cy.contains('h1', 'běháme srdcem, nejen nohama').should('be.visible')
         for (const section of ['Kategorie a harmonogram', 'Propozice', 'Startovné', 'Popis tratě']) {
             cy.contains(section).should('be.visible')
         }

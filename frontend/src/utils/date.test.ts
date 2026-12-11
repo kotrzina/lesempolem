@@ -11,6 +11,17 @@ describe('formatRaceDate', () => {
         expect(formatRaceDate('2027-05-15', 'long')).toBe(`15.${NBSP}května${NBSP}2027`);
     });
 
+    test('dayMonth format drops the year', () => {
+        expect(formatRaceDate('2027-05-15', 'dayMonth')).toBe(`15.${NBSP}května`);
+    });
+
+    test('weekday format prefixes the Czech weekday', () => {
+        expect(formatRaceDate('2027-05-15', 'weekday')).toBe(`sobota 15.${NBSP}května${NBSP}2027`);
+        expect(formatRaceDate('2026-05-16', 'weekday')).toBe(`sobota 16.${NBSP}května${NBSP}2026`);
+        expect(formatRaceDate('2026-12-13', 'weekday')).toBe(`neděle 13.${NBSP}prosince${NBSP}2026`);
+        expect(formatRaceDate('2027-03-01', 'weekday')).toBe(`pondělí 1.${NBSP}března${NBSP}2027`);
+    });
+
     test('leading zeros are dropped', () => {
         expect(formatRaceDate('2027-01-05', 'short')).toBe(`5.${NBSP}1.${NBSP}2027`);
         expect(formatRaceDate('2027-01-05', 'long')).toBe(`5.${NBSP}ledna${NBSP}2027`);

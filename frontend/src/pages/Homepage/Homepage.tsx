@@ -3,6 +3,9 @@ import './Homepage.css';
 import {useDocumentTitle} from "../../hooks/useDocumentTitle";
 import {FC} from "react";
 import {HomepageLinks} from "./HomepageLinks";
+import {Link} from "react-router-dom";
+import {routes} from "../../routes";
+import {storyIntro, storyWhen} from "../Info/infoStory";
 
 export const HomepagePage: FC = () => {
 
@@ -12,27 +15,11 @@ export const HomepagePage: FC = () => {
         <>
             <Row className={'d-lg-none'}>
                 <Col xs={12}>
-
-                </Col>
-                <Col xs={12}>
-                    <h1 style={{padding: 0}}>Běžecké závody LESEMPOLEM</h1>
-
+                    <h1 className={'p-0'}>Běžecké závody LESEMPOLEM</h1>
+                    <p className={'lead'}>{storyWhen()}</p>
+                    {storyIntro.map((text) => <p key={text}>{text}</p>)}
                     <p>
-                        Lesempolem je jedinečný běžecký závod, který se každoročně koná v malebném prostředí obce
-                        Veselice v Jihomoravském kraji. Trať závodu vede převážně lesními a polními cestami v okolí
-                        rozhledny Podvrší, což nabízí nádherné výhledy a zážitek z běhu v přírodě. Závod je určen pro
-                        široké spektrum běžců – od amatérů až po zkušené závodníky – a nabízí tři tratě: 14 km,
-                        maraton (42 km) a ultramaraton (84 km). Díky různorodosti tratí si zde každý najde
-                        výzvu odpovídající své kondici.
-                        Maraton je součástí Okresní běžecké ligy Blansko.
-
-                        Start a cíl se nachází ve sportovním areálu ve Veselici, kde na
-                        běžce i jejich doprovod čeká bohatý program, občerstvení a přátelská atmosféra. Ať už jste
-                        zkušený běžec, nebo si chcete užít pohyb v přírodě, Lesempolem je akcí, na kterou budete rádi
-                        vzpomínat.
-
-                        Pokud potřebujete další informace o nadcházejícím ročníku, sledujte naše oficiální stránky.
-                        Těšíme se na vás na startovní čáře!
+                        <Link to={routes.info} className={'text-success'}>Víc o závodě, trati a občerstvení</Link>
                     </p>
                 </Col>
                 <Col xs={12}>
