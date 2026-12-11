@@ -79,9 +79,9 @@ export const storySections: StorySection[] = [
     {
         heading: "Občerstvovací stanice aneb proč se u nás nevyplatí spěchat",
         paragraphs: [
-            "Naše občerstvovací stanice jsou pověstné svou pohostinností a převážně domácími dobrotami. Kromě vody, "
-            + "čaje, iontového nápoje, soli, Coca-Coly a ovoce na vás čeká i stůl pro uložení vlastního občerstvení "
-            + "v místě průběhu do dalšího kola.",
+            "Naše občerstvovací stanice jsou pověstné svou pohostinností a převážně domácími dobrotami. Pořadatelé "
+            + "připraví vodu, čaj, iontový nápoj, sůl, Coca-Colu a ovoce. Samozřejmostí je i možnost uložení vlastního "
+            + "občerstvení v místě průběhu do dalšího kola.",
             "Díky dlouholetému přátelství s Lošticemi vás bude provázet tradiční tvarůžková pomazánka. Na všech "
             + "občerstvovacích stanicích bude k dispozici také rum. Jeho konzumace není povinná a do výsledného času "
             + "se bohužel započítává i pobyt u občerstvovacího stolu.",
