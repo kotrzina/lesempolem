@@ -1,3 +1,42 @@
-#registration-button {
-    margin-left: 18px;
+/* The invitation: a slightly larger, airier text for long reading. */
+.info-story p {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+.info-story p.lead {
+    font-size: 1.25rem;
+}
+
+.info-story p.small {
+    font-size: 0.875rem;
+}
+
+#app .info-story h2 {
+    font-size: 1.5rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+}
+
+/* The essentials column: a light card that stays in view next to the long text on desktop. */
+.info-aside {
+    background-color: #fff;
+    border: 1px solid #cfe8d5;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem 1.25rem;
+}
+
+#app .info-aside h2 {
+    font-size: 1.4rem;
+    margin-top: 0.25rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Sticky only where the card fits the viewport, otherwise its bottom (the button) could not be reached. */
+@media (min-width: 992px) and (min-height: 800px) {
+    .info-aside {
+        position: sticky;
+        top: 1rem;
+        margin-top: 1rem;
+    }
 }
